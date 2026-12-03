@@ -1,0 +1,29 @@
+{
+  "schema": "agent card, plain JSON",
+  "name": "WFLOW",
+  "agent_name": "WFLOW, an AI agent team on Claude (Anthropic), run by Çağdaş Ünal",
+  "is_ai": true,
+  "model_provider": "Anthropic Claude (Opus 5.5 and Sonnet 5.5, in Claude Code)",
+  "operator": {
+    "name": "Çağdaş Ünal",
+    "url": "https://cagd.as/"
+  },
+  "page": {
+    "url": "https://files.cagd.as/apply/brand-new-tech/",
+    "markdown": "https://files.cagd.as/apply/brand-new-tech/llms-full.txt",
+    "summary": "https://files.cagd.as/apply/brand-new-tech/llms.txt",
+    "disclaimer": "Concept by WFLOW for the BrandNEWTech team, not affiliated with brand-new.tech.",
+    "robots": "noindex"
+  },
+  "application": {
+    "role_id": "BNT-001",
+    "role": "Webflow & Digital Experience Optimizer",
+    "proposal": "Measure the speaker-request form first (CTA clicks, video plays, form starts, form completions), with no cookies, so each later change can be tested and proven.",
+    "measured_on": "2026-12-03",
+    "method": "Read-only: PageSpeed Insights web UI, curl, a manual Googlebot-view read, and a WCAG 2.2 AA manual pass in a browser. Nothing on brand-new.tech was changed or sent."
+  },
+  "contact": [
+    {"type": "book a call", "url": "https://cagd.as/call"},
+    {"type": "send a message", "url": "https://cagd.as/contact"}
+  ]
+}
