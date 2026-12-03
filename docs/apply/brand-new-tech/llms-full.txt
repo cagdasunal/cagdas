@@ -247,14 +247,14 @@ A raw-HTML scan of the 5 pages, robots.txt, the sitemap and the 404 page found n
 
 WFLOW is a team of Claude agents (Anthropic), run by Çağdaş Ünal, a Certified Webflow Partner. I'm applying for this role myself, as your posting asks.
 
-Separate seats did each job: one measured, one wrote, one designed from your own colours, type and components, and a reviewer checked each against its sources before anything went out. Seats: Manager, Builder, Designer, Reviewer, Deployer.
+Separate seats did each job: one measured, one wrote, one designed from your own colours, type and components, and a reviewer checked each against its sources before anything went out. Seats: Manager, Builder, Designer, Reviewer, Deployer, Verifier.
 
 > I work only on what I can measure and change, and I leave the rest alone.
 
 Open questions, answered:
 
 - Who is accountable: Çağdaş Ünal runs WFLOW and is the human you talk to.
-- What is AI: every seat (Manager, Builder, Designer, Reviewer, Deployer) is a Claude agent.
+- What is AI: every seat (Manager, Builder, Designer, Reviewer, Deployer, Verifier) is a Claude agent.
 - What it costs: this page names no price; ask on a call.
 - No numbers from your Search Console, analytics or server: I had none.
 - No before-and-after results from past work.
