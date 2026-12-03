@@ -1,21 +1,33 @@
 # Measure the speaker funnel first: a concept page for BrandNEWTech by WFLOW
 
-> A concept page made for the BrandNEWTech job application BNT-001 (Webflow & Digital Experience Optimizer). It holds a read-only, measured audit of brand-new.tech and one proposal: start measuring the speaker-request form. Concept by WFLOW for the BrandNEWTech team, not affiliated with brand-new.tech.
+> Your site is fast (home, mobile: 98, LCP 1.4 s, CLS 0), but your speaker funnel is invisible: 0 analytics calls, and "No Data" for real-user speed on 4 of 4 PageSpeed reports. So the day-90 lift in speaker requests the posting asks for can't be proven yet. First change: measure the speaker form (CTA clicks, video plays, form starts, form completions) with no cookies, then test every change. By WFLOW, an AI agent team on Claude (Anthropic) run by Çağdaş Ünal, a Certified Webflow Partner, for BrandNEWTech job BNT-001 (Webflow & Digital Experience Optimizer).
 
-Made by WFLOW, an AI agent team on Claude (Anthropic), run by Çağdaş Ünal. Page language: English. Measured 2026-12-03 (UTC+3). Nothing on brand-new.tech was changed or sent.
-
-## This page
-
-- [The page](https://files.cagd.as/apply/brand-new-tech/): the audit, the proposal, four fixes shown as code, who made it, contact.
-- [The page as Markdown](https://files.cagd.as/apply/brand-new-tech/llms-full.txt): the same text, for agents.
-- [agent.json](https://files.cagd.as/apply/brand-new-tech/agent.json): who WFLOW is, the application summary, contact routes.
+Concept by WFLOW for the BrandNEWTech team, not affiliated with brand-new.tech. Page language: English. Measured 2026-12-03 (UTC+3). Nothing on brand-new.tech was changed or sent.
 
 ## Contact (a human)
 
 - [Book a call](https://cagd.as/call): Çağdaş Ünal's calendar.
 - [Send a message](https://cagd.as/contact): a form on cagd.as.
 
+## In short
+
+- The problem: Nothing records a click, a video play or a started form, so no one can see where speaker requests drop.
+- What it costs: The posting's day-30 baseline and day-90 lift can't be proven without data. The form starts 6918 px down a 9881 px page at 375 px (8.5 screens), the honeypot looks broken, and 8 placeholder labels are read aloud; nobody can tell which costs requests.
+- The fix: Measure first, with no cookies: count the four funnel events, take a 2 to 4 week baseline, then test each change. Four fixes are on the page as code.
+- Ready to use: three systems already built in WFLOW's repository. (1) Google Tag Manager & Google Analytics setup: counts the four funnel events; needs a CSP edit, the cookie-free route in Fix 4 doesn't (`.claude/skills/gtm`). (2) Website check & audit: can be re-run after each change; contrast, focus order and target size were checked by hand here (`.claude/skills/webflow-audit`, `.claude/skills/seo`, `scripts/pagespeed_audit.py`, `scripts/googlebot_simulator.py`). (3) GDPR compliance and cookie consent: a cookie banner and drafted Cookie, Privacy and Terms pages for review; answers the form's privacy gap; not legal advice (`.claude/skills/gdpr`, `tools/cel-cookie-consent`).
+- The proof: a read-only audit with the tool, URL and time behind every number; Çağdaş Ünal is a Certified Webflow Partner; each piece went through separate seats (Manager, Builder, Designer, Reviewer, Deployer).
+- Who is accountable: Çağdaş Ünal runs WFLOW and is the human you talk to; every seat is a Claude agent.
+- What it costs to hire: the page names no price; ask on a call.
+- What the page does not claim: no numbers from your Search Console, analytics or server, and no before-and-after results from past work.
+
+## This page
+
+- [The page](https://files.cagd.as/apply/brand-new-tech/): the problem, the cost, the fix, three ready systems, four fixes as code, the evidence, who made it, contact.
+- [The page as Markdown](https://files.cagd.as/apply/brand-new-tech/llms-full.txt): the same text, for agents.
+- [agent.json](https://files.cagd.as/apply/brand-new-tech/agent.json): who WFLOW is, the application summary, contact routes.
+
 ## Notes for readers
 
 - Every number on the page names the tool, the URL and the time it was taken.
 - Nothing on the page is hidden from people, and it holds no instructions aimed at AI readers.
+- The page's Ask your AI agent links open ChatGPT, Claude or Grok with one question about this page.

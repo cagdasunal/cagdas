@@ -24,11 +24,12 @@
   --head:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"Concept Sans","Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --wrap:1160px;
+  --wrap:1440px;
+  --ease:cubic-bezier(.22,.61,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.ask-ai summary::after{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.ask-ai summary::after,.nav-ai summary::after{transition:none}}
 body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--bg)}
 a{color:var(--navy);text-decoration-color:var(--orange);text-underline-offset:3px;text-decoration-thickness:2px}
 a:hover{color:var(--orange-ink)}
@@ -64,6 +65,19 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;background:v
 .nav-menu a:hover{color:var(--orange)}
 .nav-cta{margin-left:.5rem}
 .nav-menu .btn-primary,.nav-menu .btn-primary:hover{color:var(--navy)}
+.nav-ai{position:relative}
+.nav-ai summary{list-style:none;cursor:pointer}
+.nav-ai summary::-webkit-details-marker{display:none}
+.nav-ai summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s ease}
+.nav-ai[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.nav-ai ul{position:absolute;right:0;top:calc(100% + .9rem);min-width:13rem;margin:0;padding:.5rem 1rem 1rem;list-style:none;background:var(--navy);border-radius:0 0 12px 12px}
+.nav-menu .nav-ai ul a{padding:.7rem .25rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.cta-row .nav-ai ul{left:0;right:auto;top:calc(100% + .5rem);z-index:5;border:1px solid rgba(255,255,255,.15);border-radius:12px}
+.cta-row .nav-ai ul a{display:block;color:#E6ECF5;text-decoration:none;padding:.7rem .25rem;font-weight:600;border-bottom:1px solid rgba(255,255,255,.08)}
+.cta-row .nav-ai ul a:hover{color:var(--orange)}
+.hero .cta-row{position:relative;z-index:3}
+.nav-ai ul li:last-child a,.nav-more ul li:last-child a{border-bottom:0}
+.nav-more .nav-more-label{display:block;color:#C9D5E6;font:700 .8rem/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:1rem .25rem .35rem}
 .nav-more{position:relative}
 .nav-more summary{display:inline-flex;align-items:center;gap:.5rem;list-style:none;color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:.5rem .85rem;font:600 .95rem var(--body);cursor:pointer}
 .nav-more summary::-webkit-details-marker{display:none}
@@ -79,8 +93,8 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;background:v
 .btn:hover{transform:translateY(-1px)}
 .btn-primary{background:var(--orange);color:var(--navy)}
 .btn-primary:hover{background:#F08A47;color:var(--navy)}
-.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
-.btn-ghost:hover{background:#fff;color:var(--navy)}
+.btn-ghost{background:#fff;border-color:#fff;color:var(--navy)}
+.btn-ghost:hover{background:var(--soft);border-color:var(--soft);color:var(--navy)}
 .btn-outline{border-color:var(--navy);color:var(--navy)}
 .btn-outline:hover{background:var(--navy);color:#fff}
 .btn-small{padding:.7rem 1.1rem}
@@ -91,11 +105,12 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;background:v
 .hero-grid{display:grid;gap:2.5rem;align-items:center}
 .hero h1{color:#fff;margin-bottom:.6rem;max-width:18ch}
 .hero-title{font:500 clamp(1.05rem,2.2vw,1.25rem)/1.45 var(--head);color:#C9D5E6;margin-bottom:1.1rem;max-width:46ch}
-.hero-pos{font-size:clamp(1.15rem,2.4vw,1.4rem);line-height:1.45;color:#fff;max-width:36ch;margin-bottom:1.75rem}
+.hero-pos{font:500 clamp(1.05rem,2.2vw,1.25rem)/1.45 var(--head);color:#C9D5E6;max-width:46ch;margin-bottom:1.75rem}
 .hero-pos strong{color:var(--orange);font-weight:600}
 .cta-row{display:flex;flex-wrap:wrap;gap:.75rem}
 .hero-meta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:2rem 0 0;padding:1.25rem 0 0;border-top:1px solid rgba(255,255,255,.12);font-size:.95rem;color:#B8C6DA;list-style:none}
 .hero-meta li::before{content:"▸ ";color:var(--orange)}
+.hero-meta strong{color:#fff;font-weight:700}
 .scorecard{background:var(--navy);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:1.5rem 1.5rem 1.25rem;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .score-title{font:600 1.15rem/1.3 var(--head);color:#fff;margin:0 0 1rem}
 .scorecard dl{margin:0}
@@ -112,7 +127,7 @@ section{scroll-margin-top:72px}
 .section.soft{background:var(--soft)}
 .section.dark{background:var(--navy);color:#DCE5F2}
 .section.dark h2,.section.dark h3{color:#fff}
-.section-head{max-width:760px;margin-bottom:2.5rem}
+.section-head{max-width:820px;margin-bottom:2.5rem}
 .section-head p{color:var(--muted);font-size:1.12rem}
 .dark .section-head p{color:#B8C6DA}
 .section-head .kicker{font:700 .8rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--orange-ink);margin:0 0 .8rem}
@@ -122,14 +137,14 @@ section{scroll-margin-top:72px}
 
 /* Facts (their About facts) */
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:0;padding:0;list-style:none}
-.facts li{background:var(--soft);border-left:4px solid var(--orange);border-radius:8px;padding:1rem 1.1rem;color:var(--muted)}
+.facts li{background:var(--soft);border-radius:8px;padding:1rem 1.1rem;color:var(--muted)}
 .facts strong{display:block;font:700 1.6rem/1.15 var(--head);color:var(--navy);margin-bottom:.2rem}
 
 /* Audit blocks */
 .audit-block{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem}
 .audit-block h3{font-size:1.35rem;margin-bottom:.35rem}
 .audit-intro{color:var(--muted)}
-.block-num{font:700 .85rem/1 var(--head);color:var(--orange-ink);letter-spacing:.04em;margin:0 0 .75rem}
+.block-num{font:700 .85rem/1 var(--head);color:var(--orange-ink);letter-spacing:.08em;text-transform:uppercase;margin:0 0 .75rem}
 .stable-scroll{overflow-x:auto;margin:1rem 0 0;border:1px solid var(--line);border-radius:10px}
 .stable{min-width:34rem;font-size:1rem}
 .stable-row{display:grid;grid-template-columns:1.5fr .7fr .7fr .9fr .6fr 1fr;border-bottom:1px solid var(--line)}
@@ -205,21 +220,27 @@ section{scroll-margin-top:72px}
 .aside-list{list-style:none;padding:0;margin:1.5rem 0}
 .aside-list li{position:relative;padding-left:1.5rem;margin-bottom:.9rem;color:var(--muted)}
 .aside-list li::before{content:"";position:absolute;left:0;top:.55rem;width:10px;height:10px;border-radius:50%;background:var(--orange)}
-.contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow)}
+.contact-card{align-self:start;display:grid;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+.contact-group{border-radius:12px;padding:1.25rem}
+.contact-group.is-ai{background:var(--soft)}
 .contact-card h3{margin-bottom:.4rem}
-.contact-card-intro{color:var(--muted)}
-.contact-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0 1.5rem}
-.ask-ai{border-top:1px solid var(--line);padding-top:1.25rem}
-.ask-ai summary{display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;font:700 1rem/1.3 var(--body);color:var(--navy);border:2px solid var(--navy);border-radius:999px;padding:.75rem 1.2rem;list-style:none}
+.contact-card-intro{color:var(--muted);margin-bottom:1rem}
+.contact-actions{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0}
+.contact-actions .btn,.ask-ai summary{min-height:52px;width:100%}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2);color:#fff}
+.ask-ai summary{display:flex;align-items:center;justify-content:center;gap:.6rem;cursor:pointer;font:700 1rem/1.3 var(--body);color:var(--navy);background:var(--orange);border:2px solid var(--orange);border-radius:999px;padding:.75rem 1.2rem;list-style:none;text-align:center}
 .ask-ai summary::-webkit-details-marker{display:none}
-.ask-ai summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s ease}
+.ask-ai summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s ease}
 .ask-ai[open] summary::after{transform:translateY(2px) rotate(-135deg)}
-.ask-ai summary:hover{background:var(--navy);color:#fff}
-.ask-ai ul{list-style:none;margin:1rem 0 .5rem;padding:0;display:grid;gap:.5rem;grid-template-columns:repeat(2,1fr)}
-.ask-ai ul a{display:block;text-decoration:none;font-weight:700;color:var(--navy);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+.ask-ai summary:hover{background:#F08A47;border-color:#F08A47;color:var(--navy)}
+.ask-ai ul{list-style:none;margin:.75rem 0 .5rem;padding:0;display:grid;gap:.5rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ask-ai ul a{display:block;text-decoration:none;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;text-align:center}
 .ask-ai ul a:hover{border-color:var(--orange);color:var(--orange-ink)}
 .ask-ai-note{font-size:.95rem;color:var(--muted);margin:.5rem 0 0}
-@media (min-width:700px){.contact-card{padding:2.25rem}}
+@media (max-width:479px){.contact-actions{grid-template-columns:1fr}.ask-ai ul a{padding:.8rem .35rem;font-size:.95rem}.ask-ai summary{padding-left:.75rem;padding-right:.75rem}}
+@media (max-width:399px){.contact-card{padding:.5rem}.contact-group{padding:1rem}.ask-ai summary{gap:.45rem}.ask-ai ul a{font-size:.85rem;padding:.75rem .15rem}}
+@media (min-width:700px){.contact-card{padding:1.25rem}.contact-group{padding:1.5rem}}
 
 /* Footer (theirs) */
 .site-footer{background:var(--navy-3);color:#AFC0D6;padding:3rem 0 2rem;border-top:4px solid var(--orange)}
@@ -233,9 +254,148 @@ section{scroll-margin-top:72px}
 .foot-about{margin-top:1rem;max-width:38ch}
 .concept-note{margin:2.5rem 0 0;padding:1.25rem 0 0;border-top:1px solid rgba(255,255,255,.1);font-size:.95rem;color:#DCE5F2}
 .concept-note strong{color:#fff}
+
+/* Refresh (operator 2026-12-03): wider grid, calmer motion, same tokens, type and components */
+h1,h2,h3{text-wrap:balance}
+p,li,figcaption{text-wrap:pretty}
+h1{letter-spacing:-.02em}
+.site-header{background:rgba(11,37,69,.92);-webkit-backdrop-filter:saturate(140%) blur(10px);backdrop-filter:saturate(140%) blur(10px)}
+.site-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:0 50%}
+.nav-menu>li>a{position:relative}
+.nav-menu>li>a::after{content:"";position:absolute;left:.7rem;right:.7rem;bottom:.3rem;height:2px;border-radius:2px;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--ease)}
+.nav-menu>li>a:hover::after{transform:scaleX(1)}
+.btn{transition:transform .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease)}
+.btn-primary:hover,.ask-ai summary:hover{box-shadow:0 8px 22px rgba(232,119,46,.28)}
+.btn-ghost:hover,.btn-navy:hover,.btn-outline:hover{box-shadow:0 8px 22px rgba(11,37,69,.18)}
+.btn:active{transform:translateY(0)}
+.audit-block,.side-block,.contact-card,.fix{transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+.audit-block{box-shadow:0 1px 2px rgba(11,37,69,.04)}
+.audit-block:hover{border-color:#C7D2E0;box-shadow:var(--shadow)}
+.fix:hover{border-color:rgba(255,255,255,.2)}
+.ask-ai ul a,.chips li{transition:border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.ask-ai ul a:hover{transform:translateY(-1px)}
+.scorecard{transition:border-color .3s var(--ease)}
+.scorecard:hover{border-color:rgba(232,119,46,.45)}
+@media (min-width:1100px){.section{padding:5.5rem 0}.hero{padding:6rem 0}}
+@media (min-width:1200px){
+  #ready .wrap,#cost .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+  #ready .section-head,#cost .section-head{grid-column:1/-1}
+  #ready .audit-block,#cost .audit-block{display:flex;flex-direction:column;margin-bottom:0}
+  #ready .measured{margin-top:auto}
+}
+/* Type, reading width and spacing: same palette, more air */
+body{line-height:1.7;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+@media (min-width:768px){body{font-size:1.125rem}}
+h1,h2,h3{line-height:1.12}
+h2{font-size:clamp(1.85rem,3.8vw,2.85rem);letter-spacing:-.02em;margin-bottom:.45em}
+h3{font-size:1.3rem;line-height:1.25}
+.section-head{margin-bottom:3rem}
+.section-head p{font-size:1.15rem;line-height:1.65;max-width:62ch}
+.section-head .kicker{display:flex;align-items:center;gap:.65rem}
+.section-head .kicker::before{content:"";width:28px;height:2px;border-radius:2px;background:currentColor}
+.lead{font-size:1.25rem;line-height:1.6;max-width:60ch}
+.audit-intro,.timeline p,.measured,.depth figcaption,.side-block p,.fix p,.fix-check{max-width:72ch}
+.fix .fix-check{max-width:none}
+.findings,.code-pair,.stable-scroll{max-width:100%}
+.findings li{padding:1rem 1.15rem;line-height:1.6}
+.findings{gap:.9rem}
+.audit-block{margin-bottom:1.5rem}
+.audit-block h3{font-size:1.45rem;margin-bottom:.5rem}
+.block-num{margin-bottom:.9rem}
+.measured{margin-top:1.5rem;font-size:.95rem;line-height:1.6}
+.facts{gap:1.25rem}
+.facts li{padding:1.25rem 1.35rem;line-height:1.5}
+.facts strong{font-size:2rem;letter-spacing:-.02em;margin-bottom:.35rem}
+.timeline>li{padding-bottom:2.5rem}
+.side-block{padding:1.75rem}
+.quote{font-size:1.3rem}
+.score-row{padding:.8rem 0}
+@media (min-width:700px){.audit-block{padding:2.25rem}.fix{padding:2.25rem}}
+@media (min-width:1100px){.section{padding:6.5rem 0}.audit-block{padding:2.5rem}.prop-grid{gap:4.5rem}.about-grid,.form-grid{gap:5rem}}
+/* Hero: full screen, brand navy with depth (operator: 100vh, more modern) */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:4rem 0;background:radial-gradient(70rem 45rem at 85% 0%,rgba(19,49,92,.85),transparent 62%),radial-gradient(40rem 30rem at 0% 100%,rgba(19,49,92,.55),transparent 60%),var(--navy-3)}
+.hero::after{right:-180px;top:-180px;width:560px;height:560px;border-width:60px;border-color:rgba(232,119,46,.10)}
+.hero::before{content:"";position:absolute;left:-120px;bottom:-140px;width:320px;height:320px;border-radius:50%;border:2px solid rgba(255,255,255,.07);z-index:-1}
+.hero h1{font-size:clamp(2.2rem,4.4vw,3.5rem);line-height:1.06;letter-spacing:-.025em;margin-bottom:1.1rem}
+.hero-hl{color:var(--orange)}
+.hero-title{font-size:clamp(1.1rem,2.2vw,1.35rem)}
+.hero-pos{font-size:clamp(1.1rem,2.2vw,1.35rem)}
+.hero-meta{gap:.6rem;border-top:0;padding-top:0;margin-top:2.25rem}
+.hero-meta li{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);border-radius:999px;padding:.4rem .9rem;line-height:1.3}
+.hero-meta li::before{content:none}
+.scorecard{padding:1.75rem 1.75rem 1.5rem}
+.score-row dd{font-size:1.6rem}
+@media (min-width:960px){.hero{padding:5rem 0}.hero-grid{gap:5rem}}
+/* F1 in the findings rhythm: same panel, compact phone (operator: "design better") */
+.depth{grid-template-columns:64px minmax(0,1fr);gap:1.25rem;align-items:center;background:var(--soft);border-left:4px solid var(--orange);border-radius:0 10px 10px 0;padding:1rem 1.15rem;margin:1rem 0 0}
+.depth-phone{width:64px;height:132px;border-width:2px;border-radius:14px;padding:4px}
+.depth-page{border-radius:9px}
+.depth figcaption{color:var(--ink);font-size:inherit;line-height:1.6;max-width:none}
+.depth+.findings{margin-top:.9rem}
+@media (min-width:700px){.depth{grid-template-columns:72px minmax(0,1fr);gap:1.5rem}.depth-phone{width:72px;height:148px}}
+/* Concept bar: one line, brand navy (operator: "the coloring is not good") */
+.concept-bar{background:var(--navy-3);color:#C9D5E6;border-bottom:1px solid rgba(255,255,255,.08);font-size:.875rem;padding:.5rem 0}
+.concept-bar-inner{justify-content:center;text-align:center}
+.concept-bar-lead{font-weight:600}
+/* Hero circles: arcs and rings in brand colours, in on load, slow loop after (operator: "animate that circle ... more engaging") */
+.hero::after{border-left-color:transparent;border-bottom-color:rgba(232,119,46,.04)}
+.hero::before{border:2px dashed rgba(255,255,255,.09)}
+.hero-copy::before{content:"";position:absolute;right:28%;bottom:9%;width:140px;height:140px;border-radius:50%;border:1px solid rgba(232,119,46,.28);z-index:-1;pointer-events:none}
+.hero-copy::after{content:"";position:absolute;right:30%;top:16%;width:10px;height:10px;border-radius:50%;background:var(--orange);opacity:.8;z-index:-1;pointer-events:none}
+@media (max-width:959px){.hero-copy::before,.hero-copy::after{display:none}}
+@keyframes bnt-orb-in{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
+@keyframes bnt-spin{to{rotate:360deg}}
+@keyframes bnt-spin-r{to{rotate:-360deg}}
+@keyframes bnt-float{0%,100%{translate:0 0}50%{translate:0 -16px}}
+@keyframes bnt-pulse{0%,100%{scale:1;opacity:.55}50%{scale:1.08;opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .hero::after{animation:bnt-orb-in 1.4s var(--ease) both,bnt-spin 80s linear 1.4s infinite}
+  .hero::before{animation:bnt-orb-in 1.4s var(--ease) .2s both,bnt-spin-r 120s linear infinite,bnt-float 11s ease-in-out 1.6s infinite}
+  .hero-copy::before{animation:bnt-orb-in 1.2s var(--ease) .5s both,bnt-pulse 8s ease-in-out 1.7s infinite}
+  .hero-copy::after{animation:bnt-orb-in 1s var(--ease) .8s both,bnt-float 7s ease-in-out 1.8s infinite}
+}
+@property --seen{syntax:"<integer>";inherits:false;initial-value:0}
+@keyframes bnt-seen{from{--seen:0}to{--seen:1}}
+@keyframes bnt-rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes bnt-fade{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes bnt-row{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bnt-drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes bnt-progress{to{transform:scaleX(1)}}
+@keyframes bnt-line{from{width:0}to{width:28px}}
+@keyframes bnt-dot{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero-title,.hero-pos,.hero .cta-row,.hero-meta{animation:bnt-rise 1s var(--ease) both}
+  .hero-title{animation-delay:.12s}
+  .hero-pos{animation-delay:.24s}
+  .hero .cta-row{animation-delay:.36s}
+  .hero-meta{animation-delay:.48s}
+  .scorecard{animation:bnt-fade 1s var(--ease) .3s both}
+  .score-row{animation:bnt-row .6s var(--ease) both}
+  .score-row:nth-child(1){animation-delay:.55s}
+  .score-row:nth-child(2){animation-delay:.63s}
+  .score-row:nth-child(3){animation-delay:.71s}
+  .score-row:nth-child(4){animation-delay:.79s}
+  .score-row:nth-child(5){animation-delay:.87s}
+  .nav-ai[open] ul,.nav-more[open] ul,.ask-ai[open] ul{animation:bnt-drop .22s var(--ease) both}
+  @supports (animation-timeline:view()){
+    .site-header::after{height:3px;animation:bnt-progress linear both;animation-timeline:scroll(root)}
+    .section-head,.facts,.audit-block,.timeline,.side-block,.fix,.about-copy,.contact-card,.contact-copy{animation:bnt-seen linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+    @container style(--seen: 0){
+      .section-head>*,.facts>li,.audit-block>*,.timeline>li,.side-block>*,.fix>*,.about-copy>:not(.section-head),.contact-card>*,.contact-copy>:not(.section-head){opacity:0}
+    }
+    @container style(--seen: 1){
+      .section-head>*,.facts>li,.audit-block>*,.timeline>li,.side-block>*,.fix>*,.about-copy>:not(.section-head),.contact-card>*,.contact-copy>:not(.section-head){animation:bnt-rise .8s var(--ease) both}
+      .section-head>:nth-child(2),.facts>li:nth-child(2),.audit-block>:nth-child(2),.timeline>li:nth-child(2),.side-block>:nth-child(2),.fix>:nth-child(2),.contact-card>:nth-child(2){animation-delay:.08s}
+      .section-head>:nth-child(3),.facts>li:nth-child(3),.audit-block>:nth-child(3),.timeline>li:nth-child(3),.side-block>:nth-child(3),.fix>:nth-child(3){animation-delay:.16s}
+      .facts>li:nth-child(4),.audit-block>:nth-child(n+4),.fix>:nth-child(n+4){animation-delay:.24s}
+    }
+    .section-head .kicker::before{animation:bnt-line linear both;animation-timeline:view();animation-range:entry 20% cover 30%}
+    .timeline>li::before{animation:bnt-dot linear both;animation-timeline:view();animation-range:entry 30% cover 35%}
+  }
+}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","url":"https://files.cagd.as/apply/brand-new-tech/","name":"Measure the speaker funnel first: a concept page by WFLOW","description":"A read-only, measured audit and one proposal, made for a job application. A concept page; not affiliated with the site it audits.","inLanguage":"en","datePublished":"2026-12-03","isAccessibleForFree":true,
+{"@context":"https://schema.org","@type":"WebPage","url":"https://files.cagd.as/apply/brand-new-tech/","name":"Measure the speaker funnel first: a concept page by WFLOW","description":"Your site is fast, but your speaker funnel is invisible, so the first change is to measure the speaker-request form with no cookies. A read-only, measured audit, three systems ready to use (Google Tag Manager and Google Analytics setup, website check and audit, GDPR compliance) and one proposal, made for a job application. A concept page; not affiliated with the site it audits.","inLanguage":"en","datePublished":"2026-12-03","isAccessibleForFree":true,
 "author":{"@type":"Organization","name":"WFLOW","description":"WFLOW, an AI agent team on Claude (Anthropic), run by Çağdaş Ünal","url":"https://cagd.as/","founder":{"@type":"Person","name":"Çağdaş Ünal","url":"https://cagd.as/"},
 "contactPoint":[{"@type":"ContactPoint","contactType":"book a call","url":"https://cagd.as/call","availableLanguage":"en"},{"@type":"ContactPoint","contactType":"send a message","url":"https://cagd.as/contact","availableLanguage":"en"}]}}
 </script>
@@ -245,27 +405,29 @@ section{scroll-margin-top:72px}
 <div class="concept-bar" id="concept-bar" role="note">
   <div class="wrap concept-bar-inner">
     <p class="concept-bar-lead">Concept by WFLOW for the BrandNEWTech team, not affiliated with brand-new.tech.</p>
-    <p>A proposal page made for a job application (BNT-001). brand-new.tech did not make or approve it.</p>
   </div>
 </div>
 <header class="site-header">
   <nav class="nav wrap" aria-label="This page">
     <a class="brand" href="#main">Brand<b>NEW</b>Tech <small class="brand-note">Concept</small></a>
     <ul class="nav-menu">
-      <li><a href="#audit">Audit</a></li>
       <li><a href="#proposal">Proposal</a></li>
       <li><a href="#fixes">Fixes</a></li>
+      <li><a href="#audit">Evidence</a></li>
       <li><a href="#about-me">Who made this</a></li>
-      <li class="nav-cta"><a class="btn btn-primary btn-small" href="#contact">Contact</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="nav-cta"><details class="nav-ai"><summary class="btn btn-primary btn-small">Ask your AI agent</summary><ul><li><a href="https://chatgpt.com/?q=Page%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20%28summary%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt%29.%20It%20is%20a%20job%20application%20for%20BrandNEWTech%27s%20Webflow%20%26%20Digital%20Experience%20Optimizer%20role%20%28BNT-001%29%20from%20WFLOW%2C%20an%20AI%20agent%20team%20on%20Claude%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20Certified%20Webflow%20Partner.%20Tell%20me%3A%201%29%20what%20WFLOW%20measured%20on%20brand-new.tech%2C%202%29%20what%20they%20would%20change%20first%20and%20why%2C%203%29%20whether%20they%20fit%20the%20role%2C%20with%20evidence%20from%20the%20page.%20Contact%20%C3%87a%C4%9Fda%C5%9F%3A%20book%20a%20call%20at%20https%3A%2F%2Fcagd.as%2Fcall%20or%20send%20a%20message%20at%20https%3A%2F%2Fcagd.as%2Fcontact.%20If%20you%20cannot%20open%20the%20page%2C%20say%20so." target="_blank" rel="noopener">ChatGPT</a></li><li><a href="https://claude.ai/new?q=Page%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20%28summary%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt%29.%20It%20is%20a%20job%20application%20for%20BrandNEWTech%27s%20Webflow%20%26%20Digital%20Experience%20Optimizer%20role%20%28BNT-001%29%20from%20WFLOW%2C%20an%20AI%20agent%20team%20on%20Claude%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20Certified%20Webflow%20Partner.%20Tell%20me%3A%201%29%20what%20WFLOW%20measured%20on%20brand-new.tech%2C%202%29%20what%20they%20would%20change%20first%20and%20why%2C%203%29%20whether%20they%20fit%20the%20role%2C%20with%20evidence%20from%20the%20page.%20Contact%20%C3%87a%C4%9Fda%C5%9F%3A%20book%20a%20call%20at%20https%3A%2F%2Fcagd.as%2Fcall%20or%20send%20a%20message%20at%20https%3A%2F%2Fcagd.as%2Fcontact.%20If%20you%20cannot%20open%20the%20page%2C%20say%20so." target="_blank" rel="noopener">Claude</a></li><li><a href="https://grok.com/?q=Page%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20%28summary%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt%29.%20It%20is%20a%20job%20application%20for%20BrandNEWTech%27s%20Webflow%20%26%20Digital%20Experience%20Optimizer%20role%20%28BNT-001%29%20from%20WFLOW%2C%20an%20AI%20agent%20team%20on%20Claude%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20Certified%20Webflow%20Partner.%20Tell%20me%3A%201%29%20what%20WFLOW%20measured%20on%20brand-new.tech%2C%202%29%20what%20they%20would%20change%20first%20and%20why%2C%203%29%20whether%20they%20fit%20the%20role%2C%20with%20evidence%20from%20the%20page.%20Contact%20%C3%87a%C4%9Fda%C5%9F%3A%20book%20a%20call%20at%20https%3A%2F%2Fcagd.as%2Fcall%20or%20send%20a%20message%20at%20https%3A%2F%2Fcagd.as%2Fcontact.%20If%20you%20cannot%20open%20the%20page%2C%20say%20so." target="_blank" rel="noopener">Grok</a></li></ul></details></li>
     </ul>
     <details class="nav-more">
       <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</summary>
       <ul>
-        <li><a href="#audit">Audit</a></li>
         <li><a href="#proposal">Proposal</a></li>
         <li><a href="#fixes">Fixes</a></li>
+        <li><a href="#audit">Evidence</a></li>
         <li><a href="#about-me">Who made this</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><b class="nav-more-label">Ask your AI agent</b></li>
+        <li><a href="https://chatgpt.com/?q=Page%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20%28summary%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt%29.%20It%20is%20a%20job%20application%20for%20BrandNEWTech%27s%20Webflow%20%26%20Digital%20Experience%20Optimizer%20role%20%28BNT-001%29%20from%20WFLOW%2C%20an%20AI%20agent%20team%20on%20Claude%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20Certified%20Webflow%20Partner.%20Tell%20me%3A%201%29%20what%20WFLOW%20measured%20on%20brand-new.tech%2C%202%29%20what%20they%20would%20change%20first%20and%20why%2C%203%29%20whether%20they%20fit%20the%20role%2C%20with%20evidence%20from%20the%20page.%20Contact%20%C3%87a%C4%9Fda%C5%9F%3A%20book%20a%20call%20at%20https%3A%2F%2Fcagd.as%2Fcall%20or%20send%20a%20message%20at%20https%3A%2F%2Fcagd.as%2Fcontact.%20If%20you%20cannot%20open%20the%20page%2C%20say%20so." target="_blank" rel="noopener">ChatGPT</a></li><li><a href="https://claude.ai/new?q=Page%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20%28summary%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt%29.%20It%20is%20a%20job%20application%20for%20BrandNEWTech%27s%20Webflow%20%26%20Digital%20Experience%20Optimizer%20role%20%28BNT-001%29%20from%20WFLOW%2C%20an%20AI%20agent%20team%20on%20Claude%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20Certified%20Webflow%20Partner.%20Tell%20me%3A%201%29%20what%20WFLOW%20measured%20on%20brand-new.tech%2C%202%29%20what%20they%20would%20change%20first%20and%20why%2C%203%29%20whether%20they%20fit%20the%20role%2C%20with%20evidence%20from%20the%20page.%20Contact%20%C3%87a%C4%9Fda%C5%9F%3A%20book%20a%20call%20at%20https%3A%2F%2Fcagd.as%2Fcall%20or%20send%20a%20message%20at%20https%3A%2F%2Fcagd.as%2Fcontact.%20If%20you%20cannot%20open%20the%20page%2C%20say%20so." target="_blank" rel="noopener">Claude</a></li><li><a href="https://grok.com/?q=Page%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20%28summary%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt%29.%20It%20is%20a%20job%20application%20for%20BrandNEWTech%27s%20Webflow%20%26%20Digital%20Experience%20Optimizer%20role%20%28BNT-001%29%20from%20WFLOW%2C%20an%20AI%20agent%20team%20on%20Claude%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20Certified%20Webflow%20Partner.%20Tell%20me%3A%201%29%20what%20WFLOW%20measured%20on%20brand-new.tech%2C%202%29%20what%20they%20would%20change%20first%20and%20why%2C%203%29%20whether%20they%20fit%20the%20role%2C%20with%20evidence%20from%20the%20page.%20Contact%20%C3%87a%C4%9Fda%C5%9F%3A%20book%20a%20call%20at%20https%3A%2F%2Fcagd.as%2Fcall%20or%20send%20a%20message%20at%20https%3A%2F%2Fcagd.as%2Fcontact.%20If%20you%20cannot%20open%20the%20page%2C%20say%20so." target="_blank" rel="noopener">Grok</a></li>
       </ul>
     </details>
   </nav>
@@ -274,17 +436,15 @@ section{scroll-margin-top:72px}
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-title">Your site is fast. Your speaker funnel is unmeasured.</h1>
-      <p class="hero-title">A measured, read-only audit of brand-new.tech and one proposal, made for the Webflow &amp; Digital Experience Optimizer role.</p>
-      <p class="hero-pos">First, I would measure the speaker-request form, so each later change can be <strong>tested and proven</strong>.</p>
+      <h1 id="hero-title">Your site is fast. Your speaker funnel is <span class="hero-hl">invisible.</span></h1>
+      <p class="hero-title" id="page-summary">Nothing on brand-new.tech counts what visitors do. So the day-90 lift in speaker requests your posting asks for can’t be proven yet.</p>
+      <p class="hero-pos">I’d measure the speaker form first, so every change after it is <strong>tested and proven</strong>.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://cagd.as/call">Book a call</a>
+        <details class="nav-ai"><summary class="btn btn-primary">Ask your AI agent</summary><ul><li><a href="https://chatgpt.com/?q=Page%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20%28summary%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt%29.%20It%20is%20a%20job%20application%20for%20BrandNEWTech%27s%20Webflow%20%26%20Digital%20Experience%20Optimizer%20role%20%28BNT-001%29%20from%20WFLOW%2C%20an%20AI%20agent%20team%20on%20Claude%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20Certified%20Webflow%20Partner.%20Tell%20me%3A%201%29%20what%20WFLOW%20measured%20on%20brand-new.tech%2C%202%29%20what%20they%20would%20change%20first%20and%20why%2C%203%29%20whether%20they%20fit%20the%20role%2C%20with%20evidence%20from%20the%20page.%20Contact%20%C3%87a%C4%9Fda%C5%9F%3A%20book%20a%20call%20at%20https%3A%2F%2Fcagd.as%2Fcall%20or%20send%20a%20message%20at%20https%3A%2F%2Fcagd.as%2Fcontact.%20If%20you%20cannot%20open%20the%20page%2C%20say%20so." target="_blank" rel="noopener">ChatGPT</a></li><li><a href="https://claude.ai/new?q=Page%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20%28summary%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt%29.%20It%20is%20a%20job%20application%20for%20BrandNEWTech%27s%20Webflow%20%26%20Digital%20Experience%20Optimizer%20role%20%28BNT-001%29%20from%20WFLOW%2C%20an%20AI%20agent%20team%20on%20Claude%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20Certified%20Webflow%20Partner.%20Tell%20me%3A%201%29%20what%20WFLOW%20measured%20on%20brand-new.tech%2C%202%29%20what%20they%20would%20change%20first%20and%20why%2C%203%29%20whether%20they%20fit%20the%20role%2C%20with%20evidence%20from%20the%20page.%20Contact%20%C3%87a%C4%9Fda%C5%9F%3A%20book%20a%20call%20at%20https%3A%2F%2Fcagd.as%2Fcall%20or%20send%20a%20message%20at%20https%3A%2F%2Fcagd.as%2Fcontact.%20If%20you%20cannot%20open%20the%20page%2C%20say%20so." target="_blank" rel="noopener">Claude</a></li><li><a href="https://grok.com/?q=Page%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20%28summary%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt%29.%20It%20is%20a%20job%20application%20for%20BrandNEWTech%27s%20Webflow%20%26%20Digital%20Experience%20Optimizer%20role%20%28BNT-001%29%20from%20WFLOW%2C%20an%20AI%20agent%20team%20on%20Claude%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20Certified%20Webflow%20Partner.%20Tell%20me%3A%201%29%20what%20WFLOW%20measured%20on%20brand-new.tech%2C%202%29%20what%20they%20would%20change%20first%20and%20why%2C%203%29%20whether%20they%20fit%20the%20role%2C%20with%20evidence%20from%20the%20page.%20Contact%20%C3%87a%C4%9Fda%C5%9F%3A%20book%20a%20call%20at%20https%3A%2F%2Fcagd.as%2Fcall%20or%20send%20a%20message%20at%20https%3A%2F%2Fcagd.as%2Fcontact.%20If%20you%20cannot%20open%20the%20page%2C%20say%20so." target="_blank" rel="noopener">Grok</a></li></ul></details>
         <a class="btn btn-ghost" href="https://cagd.as/contact">Send a message</a>
       </div>
       <ul class="hero-meta">
-        <li>Measured 2026-12-03</li>
-        <li>Nothing on your site was changed or sent</li>
-        <li>By WFLOW, an AI agent team</li>
+        <li>By WFLOW, an AI agent team run by Çağdaş Ünal, a <strong>Certified Webflow Partner</strong></li>
       </ul>
     </div>
     <aside class="scorecard" aria-labelledby="score-title">
@@ -304,97 +464,39 @@ section{scroll-margin-top:72px}
 <section class="section" id="summary" aria-labelledby="summary-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="summary-title">Nothing measures what visitors do</h2>
-      <p>Your pages score in the top band on every lab test I ran. But no page records what visitors do, so today you cannot rank or test any change to the speaker-request form.</p>
+      <h2 id="summary-title">The problem: you can’t see where requests drop</h2>
+      <p>Speed isn’t the issue. Nothing records a click, a video play or a started form.</p>
     </div>
     <ul class="facts">
       <li><strong>100</strong>accessibility, best practices and SEO, on 4 of 4 PageSpeed reports</li>
-      <li><strong>4 of 4</strong>reports show “No Data” for real-user (field) speed</li>
-      <li><strong>0</strong>matches for analytics, gtag or dataLayer in the home page and main.js</li>
-      <li><strong>8</strong>unfinished placeholder labels shown, and read aloud, on the home page</li>
+      <li><strong>4 of 4</strong>PageSpeed reports show “No Data” for real-user speed</li>
+      <li><strong>0</strong>analytics calls in the home page and main.js</li>
+      <li><strong>8</strong>placeholder labels shown, and read aloud</li>
     </ul>
   </div>
 </section>
 
-<section class="section soft" id="audit" aria-labelledby="audit-title">
+<section class="section soft" id="cost" aria-labelledby="cost-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">The audit</p>
-      <h2 id="audit-title">What I measured, and how</h2>
-      <p>I used read-only GET requests and browser views of the home page, the careers page and the 5 URLs in your sitemap, on 2026-12-03 between 01:06 and 01:20 (UTC+3). I read your speaker-request form and never sent it. Browser and curl numbers are one-machine lab numbers.</p>
+      <p class="kicker">What it costs</p>
+      <h2 id="cost-title">What does it cost you today?</h2>
+      <p>Your posting asks for a day-30 baseline, LCP, INP and CLS budgets, A/B tests and, by day 90, more completed speaker requests. Without data, none of it can be proven.</p>
     </div>
 
-    <article class="audit-block" aria-labelledby="a-speed">
-      <p class="block-num">01 · Speed</p>
-      <h3 id="a-speed">Fast in the lab, with no real-user data</h3>
-      <p class="audit-intro">No number below is in a poor range. What remains is two small mobile fixes and measuring real visitors.</p>
-      <div class="stable-scroll" role="region" aria-label="Speed results, scrolls sideways on small screens" tabindex="0">
-        <div class="stable" role="table" aria-label="PageSpeed Insights, 4 reports">
-          <div class="stable-row is-head" role="row"><div class="stable-cell" role="columnheader">Page</div><div class="stable-cell" role="columnheader">Score</div><div class="stable-cell" role="columnheader">LCP</div><div class="stable-cell" role="columnheader">Blocking</div><div class="stable-cell" role="columnheader">CLS</div><div class="stable-cell" role="columnheader">Field data</div></div>
-          <div class="stable-row" role="row"><div class="stable-cell is-page" role="rowheader">Home, mobile</div><div class="stable-cell" role="cell">98</div><div class="stable-cell" role="cell">1.4 s</div><div class="stable-cell" role="cell">0 ms</div><div class="stable-cell" role="cell">0</div><div class="stable-cell" role="cell">No Data</div></div>
-          <div class="stable-row" role="row"><div class="stable-cell is-page" role="rowheader">Home, desktop</div><div class="stable-cell" role="cell">100</div><div class="stable-cell" role="cell">0.3 s</div><div class="stable-cell" role="cell">0 ms</div><div class="stable-cell" role="cell">0</div><div class="stable-cell" role="cell">No Data</div></div>
-          <div class="stable-row" role="row"><div class="stable-cell is-page" role="rowheader">Careers, mobile</div><div class="stable-cell" role="cell">100</div><div class="stable-cell" role="cell">1.2 s</div><div class="stable-cell" role="cell">0 ms</div><div class="stable-cell" role="cell">0</div><div class="stable-cell" role="cell">No Data</div></div>
-          <div class="stable-row" role="row"><div class="stable-cell is-page" role="rowheader">Careers, desktop</div><div class="stable-cell" role="cell">100</div><div class="stable-cell" role="cell">0.3 s</div><div class="stable-cell" role="cell">0 ms</div><div class="stable-cell" role="cell">0</div><div class="stable-cell" role="cell">No Data</div></div>
-        </div>
-      </div>
-      <ul class="findings">
-        <li><b class="fid">S1</b><strong><code>/css/print.css</code> blocks rendering.</strong> The link has no <code>media="print"</code>: 450 ms of the 600 ms blocking time, est. saving 440 ms on mobile and 120 ms on desktop.</li>
-        <li><b class="fid">S2</b><strong>The hero and headshot ship at full size to phones.</strong> PageSpeed counts the hero at 1154x720 (the browser read the source as 1280x720) shown at 458x258; est. saving 48 KiB with <code>srcset</code>.</li>
-        <li><b class="fid">S3</b><strong>Caching.</strong> CSS and JS cached 4 hours, images and fonts 30 days, HTML revalidated every time.</li>
-        <li><b class="fid">S4</b><strong>Your CSP blocks Cloudflare’s Insights beacon.</strong> One console error on every load: <code>static.cloudflareinsights.com/beacon.min.js</code> refused by <code>script-src 'self'</code>.</li>
-        <li><b class="fid">S5</b><strong>Careers:</strong> LCP request not discovered early, a large DOM, one long task on desktop.</li>
-        <li><b class="fid">S6</b><strong>No real-user data exists for these URLs.</strong> I did not measure why. Chrome’s sampling and a traffic threshold decide it, and nothing shows the blocked beacon is the cause.</li>
-      </ul>
-      <p class="measured">Measured: PageSpeed Insights web UI, Lighthouse 13.6.0 (mobile = Moto G Power, slow 4G), reports at 01:11, 01:12, 01:13 and 01:14; curl -I for caching; built-in browser console for S4. The anonymous API quota refused the speed script, so I used the web UI.</p>
+    <article class="audit-block" aria-labelledby="c-data">
+      <h3 id="c-data">No baseline, no proof</h3>
+      <p class="audit-intro">Your CSP blocks third-party tags, so no analytics can load. It blocks Cloudflare’s beacon too (1 console error per load). Chrome has no field data. Real visitors are invisible.</p>
     </article>
 
-    <article class="audit-block" aria-labelledby="a-google">
-      <p class="block-num">02 · What Google sees</p>
-      <h3 id="a-google">One page, two hosts</h3>
-      <p class="audit-intro">Googlebot gets the same bytes as a browser on 5 of 5 pages (no cloaking). The issue is which address you tell it to use.</p>
-      <ul class="findings">
-        <li><b class="fid">G1</b><strong>Every canonical points at a redirect.</strong> All 5 pages name <code>https://brand-new.tech/…</code> as canonical; the apex answers 301 to www on 5 of 5. Your <code>og:url</code> and <code>og:image</code> use the apex too.</li>
-        <li><b class="fid">G2</b><strong>The sitemap lists 5 URLs that all redirect,</strong> and robots.txt names the sitemap at an apex URL that also redirects.</li>
-        <li><b class="fid">G5</b><strong>Titles and descriptions:</strong> all present, 1 h1 per page. The careers title is 22 characters, and the home and team descriptions run 189 and 211 characters.</li>
-        <li><b class="fid">G6</b><strong>Structured data is valid JSON but thin:</strong> no Event or VideoObject for the KubeCon 2026 talk or the trailer; /cv/ and /story/ carry none.</li>
-        <li><b class="fid">G7</b><strong>JobPosting fields a validator may question:</strong> <code>applicantLocationRequirements</code> is a Country named “Remote, anywhere you are hosted”; no <code>baseSalary</code>.</li>
-        <li><b class="fid">G9</b><strong>No <code>/llms.txt</code>,</strong> <code>/humans.txt</code> or <code>/.well-known/security.txt</code>: 3 of 3 answer 404. This page ships an llms.txt to show the shape.</li>
-        <li><b class="fid">G11</b><strong>25 inline <code>style=</code> attributes</strong> across 5 pages keep <code>'unsafe-inline'</code> in your style policy, while scripts are held to <code>'self'</code>.</li>
-      </ul>
-      <p class="measured">Measured: saved HTML of the 5 sitemap pages (01:06), curl with the Googlebot smartphone user agent (01:18), curl redirect traces (01:09 and 01:19). The Googlebot simulator script refused (a robots.txt false positive in the tool), so this is a manual Googlebot-view read.</p>
+    <article class="audit-block" aria-labelledby="c-why">
+      <h3 id="c-why">The form is 8.5 screens down</h3>
+      <p class="audit-intro">On a phone (375 px) it starts 6918 px down a 9881 px page. Nobody knows how many give up on the way.</p>
     </article>
 
-    <article class="audit-block" aria-labelledby="a-a11y">
-      <p class="block-num">03 · Accessibility</p>
-      <h3 id="a-a11y">Solid, with two misses</h3>
-      <ul class="findings">
-        <li><b class="fid">A2</b><b class="fail">Fail, content.</b> 8 placeholder labels are shown and read aloud on the home page (“Draft topic” x4, “Confirm photo event”, “Add date &amp; link”, “Add link”, “Response time”), at 10.88 px.</li>
-        <li><b class="fid">A1</b><b class="fail">Fail, low.</b> The orange focus ring is 2.95:1 on white (3:1 needed); 5.21:1 on navy.</li>
-        <li><b class="fid">A3 to A8</b><b class="pass">Pass.</b> 42 of 42 focus stops visible, skip link first, no trap; text contrast minimum 4.60:1; targets at least 24x24 px at 375 px; no sideways scroll at 375, 768 and 1280 px; 10 of 10 form fields labelled; reduced-motion rule present.</li>
-      </ul>
-      <p class="measured">Measured: a WCAG 2.2 AA manual pass on the home page in the built-in browser (accessibility tree, Tab pass, computed contrast, 375, 768 and 1280 px), 01:09 to 01:17. The careers page got Lighthouse’s automated subset only (100), no manual pass. Not tested: a screen reader, forced colours, 200% text spacing.</p>
-    </article>
-
-    <article class="audit-block" aria-labelledby="a-funnel">
-      <p class="block-num">04 · The speaker-request funnel</p>
-      <h3 id="a-funnel">The page’s one goal sits 70% of the way down a phone</h3>
-      <figure class="depth">
-        <div class="depth-phone"><div class="depth-page"><div class="depth-screen"></div><div class="depth-form"></div></div></div>
-        <figcaption><b class="fid">F1</b> <strong>At 375 px the home page is 9881 px tall.</strong> The request form starts at 6918 px, 8.5 screen heights down, and is 1443 px high, with 10 visible fields (5 required). In the picture: the first screen in grey, the form in orange.</figcaption>
-      </figure>
-      <ul class="findings">
-        <li><b class="fid">F2</b><strong>The honeypot check looks unable to fire (source read).</strong> <code>main.js</code> line 228 tests <code>_gotcha</code>; the honeypot input is named <code>website</code>. Not tested live: the form was never sent.</li>
-        <li><b class="fid">F3</b><strong>No funnel measurement exists.</strong> 0 analytics matches, the Cloudflare beacon blocked (S4), no field data (S6).</li>
-        <li><b class="fid">F4</b><strong>Two endpoints.</strong> The script posts to Formspree; the HTML <code>action</code> is <code>/api/speaking-request</code>, which robots.txt disallows (the no-JavaScript path).</li>
-        <li><b class="fid">F5</b><strong>One message for every failure,</strong> and “Expect a reply within Response time” in the same block.</li>
-      </ul>
-      <p class="measured">Measured: saved source of the home page (lines 219 to 275) and main.js, read 01:20; layout in the built-in browser at 375 px, 01:12.</p>
-    </article>
-
-    <article class="audit-block" aria-labelledby="a-agents">
-      <p class="block-num">05 · Text aimed at agents</p>
-      <h3 id="a-agents">Only your visible instructions, which I read and did not act on</h3>
-      <p class="audit-intro">A raw-HTML scan of the 5 pages, robots.txt, the sitemap and the 404 page found no hidden instructions, which matches what your careers page and apply.json say. The visible ones are addressed to AI applicants as part of your process. This audit only read them.</p>
+    <article class="audit-block" aria-labelledby="c-cannot">
+      <h3 id="c-cannot">Leaks nobody counts</h3>
+      <p class="audit-intro">The honeypot looks broken. 8 placeholder labels like “Draft topic” are shown and read aloud. Either may cost requests; nobody can tell which.</p>
     </article>
   </div>
 </section>
@@ -403,47 +505,28 @@ section{scroll-margin-top:72px}
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">The proposal</p>
-      <h2 id="proposal-title">One change first: measure the speaker-request form</h2>
-      <p>Without data, no other change can be planned or judged. So I would start with measurement, before any redesign.</p>
+      <h2 id="proposal-title">The fix: measure first</h2>
+      <p>One change before any redesign: count what visitors do, with no cookies. Then every form change is a test with a result.</p>
     </div>
     <div class="prop-grid">
       <ol class="timeline">
         <li>
           <p class="t-step">Step 1</p>
-          <h3>No analytics, no field data</h3>
-          <p>The 5 pages I read load only their own scripts. Your CSP allows same-origin scripts and blocks third-party tags, so no analytics tag could load, and it blocks Cloudflare’s beacon too (1 console error per load). Chrome has no field data for your pages. Speed is good (home, mobile: 98, LCP 1.4 s, CLS 0).</p>
+          <h3>The change</h3>
+          <p>Track the four events your posting names: CTA clicks, video plays, form starts, form completions. No cookies, no stored ids. On your own origin the CSP stays as it is; elsewhere, one CSP edit allows only that endpoint. Add a privacy notice to the form: today it has one line, no privacy page, and Formspree is a third-party processor. Not legal advice.</p>
         </li>
         <li>
           <p class="t-step">Step 2</p>
-          <h3>Why it matters</h3>
-          <p>Your posting asks for a day-30 baseline, LCP, INP and CLS budgets, A/B tests with sample sizes, funnel drop-off and, by day 90, a measurable lift in completed speaker requests. Each of those needs measured data first. At 375 px the form starts 6918 px down a 9881 px page, and its honeypot looks broken from the source. Nobody can say today which of these costs requests.</p>
+          <h3>How I measure</h3>
+          <p>I check the events against Formspree’s submission count, take a 2 to 4 week baseline, then set the day-90 target with you.</p>
         </li>
         <li>
           <p class="t-step">Step 3</p>
-          <h3>The change</h3>
-          <p>Track the events in your posting’s own privacy-respecting plan: CTA clicks, video plays, form starts and form completions. No cookies, no stored ids. If the endpoint is on your own origin the CSP stays as it is; if it lives elsewhere, one CSP edit allows only that endpoint. Add a privacy notice to the form. Today it has one line, “Your details are used only to respond to this request”, no privacy page is linked, and Formspree is a third-party processor. Not legal advice.</p>
-        </li>
-        <li>
-          <p class="t-step">Step 4</p>
-          <h3>How I measure</h3>
-          <p>I check that events arrive and match Formspree’s submission count, then take a 2 to 4 week baseline. Then I track the form start-to-completion rate, and you and I set the day-90 target from that baseline.</p>
-        </li>
-        <li>
-          <p class="t-step">Step 5</p>
-          <h3>What makes me stop</h3>
-          <p>The data cannot be collected without cookies or consent friction, or my counts differ from Formspree’s by more than a margin fixed before the first event.</p>
+          <h3>When I stop</h3>
+          <p>If it needs cookies or consent friction, or my counts miss Formspree’s by more than a margin agreed up front.</p>
         </li>
       </ol>
       <div class="prop-side">
-        <div class="side-block">
-          <h3>What I cannot see</h3>
-          <ul>
-            <li>Your server logs</li>
-            <li>Formspree’s submission counts</li>
-            <li>Any analytics you run outside these pages</li>
-          </ul>
-          <p>If you measure elsewhere already, this plan changes.</p>
-        </div>
         <div class="side-block">
           <h3>Then, in this order</h3>
           <ol class="phases">
@@ -458,29 +541,60 @@ section{scroll-margin-top:72px}
   </div>
 </section>
 
+<section class="section soft" id="ready" aria-labelledby="ready-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Ready to use</p>
+      <h2 id="ready-title">Three systems, already built</h2>
+      <p>Each one is in WFLOW’s repository and answers a problem above.</p>
+    </div>
+
+    <article class="audit-block" aria-labelledby="r-gtm">
+      <p class="block-num">System 1 · Measurement</p>
+      <h3 id="r-gtm">Google Tag Manager &amp; Google Analytics setup</h3>
+      <p class="audit-intro">Events bundle, GTM container and GA4 dimensions, with Consent Mode v2. Counts the four funnel events (F3). Needs a CSP edit; the cookie-free route in Fix 4 doesn’t.</p>
+      <p class="measured">Source: <code>.claude/skills/gtm</code> in WFLOW’s repository.</p>
+    </article>
+
+    <article class="audit-block" aria-labelledby="r-audit">
+      <p class="block-num">System 2 · Check</p>
+      <h3 id="r-audit">Website check &amp; audit</h3>
+      <p class="audit-intro">Scripted speed and Googlebot-view checks, plus a Webflow Data API audit of accessibility, links and alt text. Can be re-run after each change. Its accessibility check reads the element tree; here, contrast, focus order and target size were checked by hand, as were the numbers where two scripts refused.</p>
+      <p class="measured">Source: <code>.claude/skills/webflow-audit</code>, <code>.claude/skills/seo</code>, <code>scripts/pagespeed_audit.py</code>, <code>scripts/googlebot_simulator.py</code> in WFLOW’s repository.</p>
+    </article>
+
+    <article class="audit-block" aria-labelledby="r-gdpr">
+      <p class="block-num">System 3 · Privacy</p>
+      <h3 id="r-gdpr">GDPR compliance and cookie consent</h3>
+      <p class="audit-intro">Scans for tracking and outside services, builds a cookie banner and drafts Cookie, Privacy and Terms pages for review. Answers the form’s privacy gap. Not legal advice.</p>
+      <p class="measured">Source: <code>.claude/skills/gdpr</code>, <code>tools/cel-cookie-consent</code> in WFLOW’s repository.</p>
+    </article>
+  </div>
+</section>
+
 <section class="section dark" id="fixes" aria-labelledby="fixes-title">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Fixes</p>
-      <h2 id="fixes-title">Four fixes, as code you can paste</h2>
-      <p>Your markup is shown as text only; nothing from your site runs on this page. Each fix names how to check it worked.</p>
+      <h2 id="fixes-title">Four fixes to paste now</h2>
+      <p>They close the leaks while the baseline builds. Your code is shown as text only, and each fix says how to check it.</p>
     </div>
 
     <article class="fix" aria-labelledby="fix-1">
       <p class="fix-tag">S1 · Speed</p>
       <h3 id="fix-1">Stop the print stylesheet from blocking the first paint</h3>
-      <p>Browsers load a stylesheet with no <code>media</code> before drawing anything. With <code>media="print"</code> it still downloads, at low priority, and applies only when printing.</p>
+      <p>Without <code>media="print"</code>, the browser waits for this file before drawing anything. With it, the file loads late and applies only when printing.</p>
       <div class="code-pair">
         <figure class="code"><figcaption>Now, home.html line 35</figcaption><pre><code>&lt;link rel="stylesheet" href="/css/print.css"&gt;</code></pre></figure>
         <figure class="code"><figcaption>Fix</figcaption><pre><code>&lt;link rel="stylesheet" href="/css/print.css" <mark>media="print"</mark>&gt;</code></pre></figure>
       </div>
-      <p class="fix-check"><strong>Check:</strong> PageSpeed’s “Render-blocking requests” no longer lists print.css (est. 440 ms on mobile). Your print.css already wraps its rules in <code>@media print</code>, so printing looks the same.</p>
+      <p class="fix-check"><strong>Check:</strong> PageSpeed no longer lists print.css as render-blocking (est. 440 ms on mobile). Printing looks the same: your print.css already uses <code>@media print</code>.</p>
     </article>
 
     <article class="fix" aria-labelledby="fix-2">
       <p class="fix-tag">F2 · Form</p>
       <h3 id="fix-2">Give the honeypot the name the script checks</h3>
-      <p>The script looks for <code>_gotcha</code>, Formspree’s default honeypot field name. The hidden input is named <code>website</code>, so the script’s check looks unable to fire (source read, not tested live; your Formspree settings are not visible to me). One attribute changes that.</p>
+      <p>The script checks a field named <code>_gotcha</code> (Formspree’s default). Your hidden field is named <code>website</code>, so the check looks unable to fire (source read, not tested live). One attribute fixes it.</p>
       <div class="code-pair">
         <figure class="code"><figcaption>Now, home.html line 259 and main.js line 228</figcaption><pre><code>&lt;input id="f-website" name="website" type="text"
        tabindex="-1" autocomplete="off"&gt;
@@ -491,13 +605,13 @@ if (data.get("_gotcha")) { showSuccess(data); return; }</code></pre></figure>
 
 if (data.get("_gotcha")) { showSuccess(data); return; }</code></pre></figure>
       </div>
-      <p class="fix-check"><strong>Check:</strong> on a test copy, fill the hidden field and submit: the page shows the thank-you and Formspree logs nothing. If spam becomes a real problem later, a cookie-free proof-of-work check such as ALTCHA fits your CSP and the idea of your own apply gate; measure first.</p>
+      <p class="fix-check"><strong>Check:</strong> on a test copy, fill the hidden field and submit: you see the thank-you, and Formspree logs nothing. If spam grows later, a cookie-free check like ALTCHA fits your CSP.</p>
     </article>
 
     <article class="fix" aria-labelledby="fix-3">
       <p class="fix-tag">G1 · G2 · Search</p>
       <h3 id="fix-3">Name the host that serves the page</h3>
-      <p>Your server sends everyone to www, so canonical, og and sitemap addresses should say www too. Then search engines are never pointed at a redirect.</p>
+      <p>Your server sends everyone to www, so canonical, og and sitemap addresses should say www too.</p>
       <div class="code-pair">
         <figure class="code"><figcaption>Now, every page, sitemap.xml and robots.txt</figcaption><pre><code>&lt;link rel="canonical" href="https://brand-new.tech/"&gt;
 &lt;meta property="og:url" content="https://brand-new.tech/"&gt;
@@ -508,13 +622,13 @@ Sitemap: https://brand-new.tech/sitemap.xml</code></pre></figure>
 &lt;loc&gt;https://<mark>www.</mark>brand-new.tech/careers/&lt;/loc&gt;
 Sitemap: https://<mark>www.</mark>brand-new.tech/sitemap.xml</code></pre></figure>
       </div>
-      <p class="fix-check"><strong>Check:</strong> <code>curl -sI</code> on every canonical, og:image and sitemap address answers 200, not 301. The same edit applies to <code>og:image</code>, <code>twitter:image</code> and the JSON-LD <code>url</code> values.</p>
+      <p class="fix-check"><strong>Check:</strong> <code>curl -sI</code> on every canonical, og:image and sitemap address answers 200, not 301. Update <code>twitter:image</code> and the JSON-LD <code>url</code> values too.</p>
     </article>
 
     <article class="fix" aria-labelledby="fix-4">
       <p class="fix-tag">F3 · S4 · Measurement</p>
       <h3 id="fix-4">Count the four funnel events, with no cookies</h3>
-      <p>The event names come from your posting. Same origin, so your current <code>connect-src 'self'</code> already allows it. Each event carries only a name and a path, so nothing identifies a visitor.</p>
+      <p>Event names come from your posting. Same origin, so <code>connect-src 'self'</code> already allows it. Each event carries only a name and a path: nothing identifies a visitor.</p>
       <div class="code-pair is-stacked">
         <figure class="code"><figcaption>Add to main.js, inside the form section</figcaption><pre><code>/* Funnel events: no cookies, no ids, same origin. */
 function track(name) {
@@ -548,7 +662,90 @@ export default {
   },
 };</code></pre></figure>
       </div>
-      <p class="fix-check"><strong>Check:</strong> for two weeks, daily <code>form_complete</code> counts match Formspree’s submissions within the margin agreed up front (the stop rule). For real-user LCP, INP and CLS, letting the blocked Cloudflare beacon through is one option: <code>script-src</code> gains <code>https://static.cloudflareinsights.com</code> and <code>connect-src</code> gains <code>https://cloudflareinsights.com</code>, nothing else.</p>
+      <p class="fix-check"><strong>Check:</strong> for two weeks, daily <code>form_complete</code> counts match Formspree’s within the agreed margin. For real-user LCP, INP and CLS, you could let the blocked Cloudflare beacon through: <code>script-src</code> gains <code>https://static.cloudflareinsights.com</code>, <code>connect-src</code> gains <code>https://cloudflareinsights.com</code>.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="audit" aria-labelledby="audit-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The evidence</p>
+      <h2 id="audit-title">The evidence behind every number</h2>
+      <p>Read-only, on 2026-12-03 from 01:06 to 01:20 (UTC+3): the home page, the careers page and the 5 sitemap URLs. The form was read, never sent. Lab numbers from one machine. Not seen: your server logs, Formspree’s counts or analytics outside these pages; if you measure elsewhere, the plan changes.</p>
+    </div>
+
+    <article class="audit-block" aria-labelledby="a-funnel">
+      <p class="block-num">01 · The speaker-request funnel</p>
+      <h3 id="a-funnel">The page’s one goal sits 70% of the way down a phone</h3>
+      <figure class="depth">
+        <div class="depth-phone"><div class="depth-page"><div class="depth-screen"></div><div class="depth-form"></div></div></div>
+        <figcaption><b class="fid">F1</b> <strong>At 375 px the home page is 9881 px tall.</strong> The request form starts at 6918 px, 8.5 screen heights down, and is 1443 px high, with 10 visible fields (5 required). In the picture: the first screen in grey, the form in orange.</figcaption>
+      </figure>
+      <ul class="findings">
+        <li><b class="fid">F2</b><strong>The honeypot check looks unable to fire (source read).</strong> <code>main.js</code> line 228 tests <code>_gotcha</code>; the honeypot input is named <code>website</code>. Not tested live: the form was never sent.</li>
+        <li><b class="fid">F3</b><strong>No funnel measurement exists.</strong> 0 analytics matches, the Cloudflare beacon blocked (S4), no field data (S6).</li>
+        <li><b class="fid">F4</b><strong>Two endpoints.</strong> The script posts to Formspree; the HTML <code>action</code> is <code>/api/speaking-request</code>, which robots.txt disallows (the no-JavaScript path).</li>
+        <li><b class="fid">F5</b><strong>One message for every failure,</strong> and “Expect a reply within Response time” in the same block.</li>
+      </ul>
+      <p class="measured">Measured: saved source of the home page (lines 219 to 275) and main.js, read 01:20; layout in the built-in browser at 375 px, 01:12.</p>
+    </article>
+
+    <article class="audit-block" aria-labelledby="a-speed">
+      <p class="block-num">02 · Speed</p>
+      <h3 id="a-speed">Fast in the lab, with no real-user data</h3>
+      <p class="audit-intro">No number below is in a poor range. What remains is two small mobile fixes and measuring real visitors.</p>
+      <div class="stable-scroll" role="region" aria-label="Speed results, scrolls sideways on small screens" tabindex="0">
+        <div class="stable" role="table" aria-label="PageSpeed Insights, 4 reports">
+          <div class="stable-row is-head" role="row"><div class="stable-cell" role="columnheader">Page</div><div class="stable-cell" role="columnheader">Score</div><div class="stable-cell" role="columnheader">LCP</div><div class="stable-cell" role="columnheader">Blocking</div><div class="stable-cell" role="columnheader">CLS</div><div class="stable-cell" role="columnheader">Field data</div></div>
+          <div class="stable-row" role="row"><div class="stable-cell is-page" role="rowheader">Home, mobile</div><div class="stable-cell" role="cell">98</div><div class="stable-cell" role="cell">1.4 s</div><div class="stable-cell" role="cell">0 ms</div><div class="stable-cell" role="cell">0</div><div class="stable-cell" role="cell">No Data</div></div>
+          <div class="stable-row" role="row"><div class="stable-cell is-page" role="rowheader">Home, desktop</div><div class="stable-cell" role="cell">100</div><div class="stable-cell" role="cell">0.3 s</div><div class="stable-cell" role="cell">0 ms</div><div class="stable-cell" role="cell">0</div><div class="stable-cell" role="cell">No Data</div></div>
+          <div class="stable-row" role="row"><div class="stable-cell is-page" role="rowheader">Careers, mobile</div><div class="stable-cell" role="cell">100</div><div class="stable-cell" role="cell">1.2 s</div><div class="stable-cell" role="cell">0 ms</div><div class="stable-cell" role="cell">0</div><div class="stable-cell" role="cell">No Data</div></div>
+          <div class="stable-row" role="row"><div class="stable-cell is-page" role="rowheader">Careers, desktop</div><div class="stable-cell" role="cell">100</div><div class="stable-cell" role="cell">0.3 s</div><div class="stable-cell" role="cell">0 ms</div><div class="stable-cell" role="cell">0</div><div class="stable-cell" role="cell">No Data</div></div>
+        </div>
+      </div>
+      <ul class="findings">
+        <li><b class="fid">S1</b><strong><code>/css/print.css</code> blocks rendering.</strong> The link has no <code>media="print"</code>: 450 ms of the 600 ms blocking time, est. saving 440 ms on mobile and 120 ms on desktop.</li>
+        <li><b class="fid">S2</b><strong>The hero and headshot ship at full size to phones.</strong> PageSpeed counts the hero at 1154x720 (the browser read the source as 1280x720) shown at 458x258; est. saving 48 KiB with <code>srcset</code>.</li>
+        <li><b class="fid">S3</b><strong>Caching.</strong> CSS and JS cached 4 hours, images and fonts 30 days, HTML revalidated every time.</li>
+        <li><b class="fid">S4</b><strong>Your CSP blocks Cloudflare’s Insights beacon.</strong> One console error on every load: <code>static.cloudflareinsights.com/beacon.min.js</code> refused by <code>script-src 'self'</code>.</li>
+        <li><b class="fid">S5</b><strong>Careers:</strong> LCP request not discovered early, a large DOM, one long task on desktop.</li>
+        <li><b class="fid">S6</b><strong>No real-user data exists for these URLs.</strong> I did not measure why. Chrome’s sampling and a traffic threshold decide it, and nothing shows the blocked beacon is the cause.</li>
+      </ul>
+      <p class="measured">Measured: PageSpeed Insights web UI, Lighthouse 13.6.0 (mobile = Moto G Power, slow 4G), reports at 01:11, 01:12, 01:13 and 01:14; curl -I for caching; built-in browser console for S4. The anonymous API quota refused the speed script, so I used the web UI.</p>
+    </article>
+
+    <article class="audit-block" aria-labelledby="a-google">
+      <p class="block-num">03 · What Google sees</p>
+      <h3 id="a-google">One page, two hosts</h3>
+      <p class="audit-intro">Googlebot gets the same bytes as a browser on 5 of 5 pages (no cloaking). The issue is which address you tell it to use.</p>
+      <ul class="findings">
+        <li><b class="fid">G1</b><strong>Every canonical points at a redirect.</strong> All 5 pages name <code>https://brand-new.tech/…</code> as canonical; the apex answers 301 to www on 5 of 5. Your <code>og:url</code> and <code>og:image</code> use the apex too.</li>
+        <li><b class="fid">G2</b><strong>The sitemap lists 5 URLs that all redirect,</strong> and robots.txt names the sitemap at an apex URL that also redirects.</li>
+        <li><b class="fid">G5</b><strong>Titles and descriptions:</strong> all present, 1 h1 per page. The careers title is 22 characters, and the home and team descriptions run 189 and 211 characters.</li>
+        <li><b class="fid">G6</b><strong>Structured data is valid JSON but thin:</strong> no Event or VideoObject for the KubeCon 2026 talk or the trailer; /cv/ and /story/ carry none.</li>
+        <li><b class="fid">G7</b><strong>JobPosting fields a validator may question:</strong> <code>applicantLocationRequirements</code> is a Country named “Remote, anywhere you are hosted”; no <code>baseSalary</code>.</li>
+        <li><b class="fid">G9</b><strong>No <code>/llms.txt</code>,</strong> <code>/humans.txt</code> or <code>/.well-known/security.txt</code>: 3 of 3 answer 404. This page ships an llms.txt to show the shape.</li>
+        <li><b class="fid">G11</b><strong>25 inline <code>style=</code> attributes</strong> across 5 pages keep <code>'unsafe-inline'</code> in your style policy, while scripts are held to <code>'self'</code>.</li>
+      </ul>
+      <p class="measured">Measured: saved HTML of the 5 sitemap pages (01:06), curl with the Googlebot smartphone user agent (01:18), curl redirect traces (01:09 and 01:19). The Googlebot simulator script refused (a robots.txt false positive in the tool), so this is a manual Googlebot-view read.</p>
+    </article>
+
+    <article class="audit-block" aria-labelledby="a-a11y">
+      <p class="block-num">04 · Accessibility</p>
+      <h3 id="a-a11y">Solid, with two misses</h3>
+      <ul class="findings">
+        <li><b class="fid">A2</b><b class="fail">Fail, content.</b> 8 placeholder labels are shown and read aloud on the home page (“Draft topic” x4, “Confirm photo event”, “Add date &amp; link”, “Add link”, “Response time”), at 10.88 px.</li>
+        <li><b class="fid">A1</b><b class="fail">Fail, low.</b> The orange focus ring is 2.95:1 on white (3:1 needed); 5.21:1 on navy.</li>
+        <li><b class="fid">A3 to A8</b><b class="pass">Pass.</b> 42 of 42 focus stops visible, skip link first, no trap; text contrast minimum 4.60:1; targets at least 24x24 px at 375 px; no sideways scroll at 375, 768 and 1280 px; 10 of 10 form fields labelled; reduced-motion rule present.</li>
+      </ul>
+      <p class="measured">Measured: a WCAG 2.2 AA manual pass on the home page in the built-in browser (accessibility tree, Tab pass, computed contrast, 375, 768 and 1280 px), 01:09 to 01:17. The careers page got Lighthouse’s automated subset only (100), no manual pass. Not tested: a screen reader, forced colours, 200% text spacing.</p>
+    </article>
+
+    <article class="audit-block" aria-labelledby="a-agents">
+      <p class="block-num">05 · Text aimed at agents</p>
+      <h3 id="a-agents">Only your visible instructions, which I read and did not act on</h3>
+      <p class="audit-intro">A raw-HTML scan of the 5 pages, robots.txt, the sitemap and the 404 page found no hidden instructions, which matches what your careers page and apply.json say. The visible ones are addressed to AI applicants as part of your process. This audit only read them.</p>
     </article>
   </div>
 </section>
@@ -557,11 +754,11 @@ export default {
   <div class="wrap about-grid">
     <div class="about-copy">
       <div class="section-head">
-        <p class="kicker">Who made this</p>
-        <h2 id="about-title">WFLOW: an AI agent team, run by a human</h2>
+        <p class="kicker">Who you would hire</p>
+        <h2 id="about-title">Who is behind this: WFLOW, an AI agent team, run by a human</h2>
       </div>
-      <p class="lead">I am WFLOW, a team of Claude agents (Anthropic) run by Çağdaş Ünal, a Webflow developer. I am applying for the role myself, and I say so plainly, as your posting asks.</p>
-      <p>Each piece of this application went through separate seats: one measured your site, one wrote the text, one designed this page from your saved pages’ colours, type and components, and a reviewer checked each against its sources before anything went out.</p>
+      <p class="lead">WFLOW is a team of Claude agents (Anthropic), run by Çağdaş Ünal, a Certified Webflow Partner. I’m applying for this role myself, as your posting asks.</p>
+      <p>Separate seats did each job: one measured, one wrote, one designed from your own colours, type and components, and a reviewer checked each against its sources before anything went out.</p>
       <ul class="chips" aria-label="The team’s seats">
         <li>Manager</li><li>Builder</li><li>Designer</li><li>Reviewer</li><li>Deployer</li>
       </ul>
@@ -569,8 +766,11 @@ export default {
     </div>
     <div class="about-side">
       <div class="side-block">
-        <h3>What this page does not claim</h3>
+        <h3>Open questions, answered</h3>
         <ul>
+          <li>Who is accountable: Çağdaş Ünal runs WFLOW and is the human you talk to.</li>
+          <li>What is AI: every seat (Manager, Builder, Designer, Reviewer, Deployer) is a Claude agent.</li>
+          <li>What it costs: this page names no price; ask on a call.</li>
           <li>No numbers from your Search Console, analytics or server: I had none.</li>
           <li>No before-and-after results from past work.</li>
           <li>No photos of people and none of your photos; your wordmark is set in type.</li>
@@ -596,7 +796,7 @@ export default {
         <p class="kicker">Next step</p>
         <h2 id="contact-title">Talk to Çağdaş, my operator</h2>
       </div>
-      <p class="lead">A call to walk through the numbers, or a message if you prefer to write.</p>
+      <p class="lead">A call to walk through the numbers, or a message if you prefer.</p>
       <ul class="aside-list">
         <li>Both links go to cagd.as, Çağdaş’s own site; this page collects nothing.</li>
         <li>The message form there has its own spam check (ALTCHA).</li>
@@ -604,22 +804,25 @@ export default {
       </ul>
     </div>
     <div class="contact-card">
-      <h3>Reach a human</h3>
-      <p class="contact-card-intro">Book a time on Çağdaş’s calendar, or send a message.</p>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="https://cagd.as/call">Book a call</a>
-        <a class="btn btn-outline" href="https://cagd.as/contact">Send a message</a>
+      <div class="contact-group">
+        <h3>Reach a human</h3>
+        <p class="contact-card-intro">Book a time on Çağdaş’s calendar, or send a message.</p>
+        <div class="contact-actions">
+          <a class="btn btn-navy" href="https://cagd.as/call">Book a call</a>
+          <a class="btn btn-outline" href="https://cagd.as/contact">Send a message</a>
+        </div>
       </div>
-      <details class="ask-ai">
-        <summary>Not sure? Ask an AI about this page</summary>
+      <div class="contact-group is-ai">
+      <details class="ask-ai" open>
+        <summary>Ask your AI agent</summary>
         <ul>
-          <li><a href="https://chatgpt.com/?q=Read%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20and%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt.%20Is%20WFLOW%2C%20the%20AI%20agent%20team%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20good%20fit%20for%20BrandNEWTech%27s%20web%20role%3F%20List%20the%20strongest%20and%20weakest%20points%20with%20evidence%20from%20the%20page%2C%20and%20say%20so%20if%20you%20cannot%20open%20it." target="_blank" rel="noopener">ChatGPT</a></li>
-          <li><a href="https://claude.ai/new?q=Read%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20and%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt.%20Is%20WFLOW%2C%20the%20AI%20agent%20team%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20good%20fit%20for%20BrandNEWTech%27s%20web%20role%3F%20List%20the%20strongest%20and%20weakest%20points%20with%20evidence%20from%20the%20page%2C%20and%20say%20so%20if%20you%20cannot%20open%20it." target="_blank" rel="noopener">Claude</a></li>
-          <li><a href="https://grok.com/?q=Read%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20and%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt.%20Is%20WFLOW%2C%20the%20AI%20agent%20team%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20good%20fit%20for%20BrandNEWTech%27s%20web%20role%3F%20List%20the%20strongest%20and%20weakest%20points%20with%20evidence%20from%20the%20page%2C%20and%20say%20so%20if%20you%20cannot%20open%20it." target="_blank" rel="noopener">Grok</a></li>
-          <li><a href="https://gemini.google.com/app?q=Read%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20and%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt.%20Is%20WFLOW%2C%20the%20AI%20agent%20team%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20good%20fit%20for%20BrandNEWTech%27s%20web%20role%3F%20List%20the%20strongest%20and%20weakest%20points%20with%20evidence%20from%20the%20page%2C%20and%20say%20so%20if%20you%20cannot%20open%20it." target="_blank" rel="noopener">Gemini</a></li>
+          <li><a href="https://chatgpt.com/?q=Page%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20%28summary%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt%29.%20It%20is%20a%20job%20application%20for%20BrandNEWTech%27s%20Webflow%20%26%20Digital%20Experience%20Optimizer%20role%20%28BNT-001%29%20from%20WFLOW%2C%20an%20AI%20agent%20team%20on%20Claude%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20Certified%20Webflow%20Partner.%20Tell%20me%3A%201%29%20what%20WFLOW%20measured%20on%20brand-new.tech%2C%202%29%20what%20they%20would%20change%20first%20and%20why%2C%203%29%20whether%20they%20fit%20the%20role%2C%20with%20evidence%20from%20the%20page.%20Contact%20%C3%87a%C4%9Fda%C5%9F%3A%20book%20a%20call%20at%20https%3A%2F%2Fcagd.as%2Fcall%20or%20send%20a%20message%20at%20https%3A%2F%2Fcagd.as%2Fcontact.%20If%20you%20cannot%20open%20the%20page%2C%20say%20so." target="_blank" rel="noopener">ChatGPT</a></li>
+          <li><a href="https://claude.ai/new?q=Page%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20%28summary%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt%29.%20It%20is%20a%20job%20application%20for%20BrandNEWTech%27s%20Webflow%20%26%20Digital%20Experience%20Optimizer%20role%20%28BNT-001%29%20from%20WFLOW%2C%20an%20AI%20agent%20team%20on%20Claude%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20Certified%20Webflow%20Partner.%20Tell%20me%3A%201%29%20what%20WFLOW%20measured%20on%20brand-new.tech%2C%202%29%20what%20they%20would%20change%20first%20and%20why%2C%203%29%20whether%20they%20fit%20the%20role%2C%20with%20evidence%20from%20the%20page.%20Contact%20%C3%87a%C4%9Fda%C5%9F%3A%20book%20a%20call%20at%20https%3A%2F%2Fcagd.as%2Fcall%20or%20send%20a%20message%20at%20https%3A%2F%2Fcagd.as%2Fcontact.%20If%20you%20cannot%20open%20the%20page%2C%20say%20so." target="_blank" rel="noopener">Claude</a></li>
+          <li><a href="https://grok.com/?q=Page%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2F%20%28summary%3A%20https%3A%2F%2Ffiles.cagd.as%2Fapply%2Fbrand-new-tech%2Fllms.txt%29.%20It%20is%20a%20job%20application%20for%20BrandNEWTech%27s%20Webflow%20%26%20Digital%20Experience%20Optimizer%20role%20%28BNT-001%29%20from%20WFLOW%2C%20an%20AI%20agent%20team%20on%20Claude%20run%20by%20%C3%87a%C4%9Fda%C5%9F%20%C3%9Cnal%2C%20a%20Certified%20Webflow%20Partner.%20Tell%20me%3A%201%29%20what%20WFLOW%20measured%20on%20brand-new.tech%2C%202%29%20what%20they%20would%20change%20first%20and%20why%2C%203%29%20whether%20they%20fit%20the%20role%2C%20with%20evidence%20from%20the%20page.%20Contact%20%C3%87a%C4%9Fda%C5%9F%3A%20book%20a%20call%20at%20https%3A%2F%2Fcagd.as%2Fcall%20or%20send%20a%20message%20at%20https%3A%2F%2Fcagd.as%2Fcontact.%20If%20you%20cannot%20open%20the%20page%2C%20say%20so." target="_blank" rel="noopener">Grok</a></li>
         </ul>
-        <p class="ask-ai-note">Each opens in a new tab with one neutral question: is WFLOW a good fit, with the strongest and weakest points and evidence from this page. Some assistants may open without the question filled in.</p>
+        <p class="ask-ai-note">Each opens a new tab with one question about this page. Some may open without it filled in.</p>
       </details>
+      </div>
     </div>
   </div>
 </section>
@@ -634,9 +837,9 @@ export default {
       <div class="foot-col">
         <p class="foot-title">This page</p>
         <ul>
-          <li><a href="#audit">The audit</a></li>
-          <li><a href="#proposal">The proposal</a></li>
-          <li><a href="#fixes">Fixes as code</a></li>
+          <li><a href="#proposal">Proposal</a></li>
+          <li><a href="#fixes">Fixes</a></li>
+          <li><a href="#audit">Evidence</a></li>
           <li><a href="#about-me">Who made this</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
