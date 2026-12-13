@@ -21,7 +21,7 @@
  * are muted (#595959).
  *
  * ── Odometer pricing ──────────────────────────────────────────────────────────
- * Every `.price_value` (hero $40 + both plan cards) counts from its old amount to
+ * Every `.price_value` (hero $50 + both plan cards) counts from its old amount to
  * the new one over ~360ms ease-out, tabular digits so nothing jitters. The symbol
  * (`.price_symbol`) shows only for the shared "$" glyph (USD/AUD/CAD/SGD) and is
  * HIDDEN for every other currency (EUR/GBP/JPY/ZAR/AED + the "kr" Scandinavians
@@ -31,7 +31,7 @@
  *
  * ── "Include web design" toggle (`#webdesign`) ────────────────────────────────
  * Copy "+ Include web design" ⇄ "− Exclude web design"; swaps each plan price to
- * its web-design-included USD figure (`#price_plan-1`→2,100, `#price_plan-2`→3,750,
+ * its web-design-included USD figure (`#price_plan-1`→3,500, `#price_plan-2`→6,000,
  * converted like any price) — the hero hourly rate is untouched (no id) — and
  * `.price_week-1`→3, `.price_week-2`→6. Click again to revert exactly (authored
  * values captured at load). Prices AND week badges roll through the same odometer.
@@ -94,7 +94,7 @@
   const WEB_DESIGN = {
     // USD figure each plan shows when web design is included, keyed by element id
     // (converted like any price). The hero hourly rate has no id → never changes.
-    planUsd: { "price_plan-1": 2100, "price_plan-2": 3750 },
+    planUsd: { "price_plan-1": 3500, "price_plan-2": 6000 },
     week1: 3,
     week2: 6,
     labelOn: "− Exclude web design"
