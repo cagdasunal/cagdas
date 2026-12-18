@@ -29,6 +29,9 @@
  *   contact_form_start   — began filling the contact form
  *   contact_form_submit  — submitted the contact form           [CONVERSION]
  *   contact_form_error   — contact form submit failed (validation / Turnstile)
+ *   contact_form_abandon — left the page after starting the form, without sending it (last_field)
+ *   cta_view             — a CTA button was at least half on screen for 1 s (cta_label, cta_destination, cta_location)
+ *   contact_copy         — copied an e-mail address or phone number (contact_type; never the value)
  *   call_booked          — completed a Cal.com discovery booking [CONVERSION] (booking_surface, booking_event_type)
  *   cookie_consent       — accepted/rejected/changed cookie consent (consent_action + per-category)
  *
@@ -91,8 +94,10 @@
     // Cookie banner broadcast event (sites/cagdas/gdpr/gdpr.config.json → eventName) + the
     // OPT-IN categories the banner actually offers (cagd.as has analytics only). Used to label
     // consent_action accept_all/reject_all/custom correctly for THIS site's category set.
+    // consentCookie: the banner's stored choice (what the page started with).
     consentEventName: 'cagdas:consent',
-    consentCategories: ['analytics']
+    consentCategories: ['analytics'],
+    consentCookie: 'cagdas_cookie_consent'
   };
 
   /* ======================================================================
@@ -177,6 +182,22 @@
     return u ? u.hostname.replace(/^www\./, '') : 'unknown';
   }
 
+  // The three fields a CTA reports, or null when the link is not a CTA (a click and a view use it).
+  // A portfolio card's external link is portfolio_visit, never a CTA. A button counts regardless of
+  // destination, EXCEPT a bare "#" placeholder — e.g. the /rates "Include web design" toggle (rates.js
+  // already tracks that as web_design_toggle). A real in-page target like "#portfolio" still counts.
+  function ctaFields(a) {
+    const raw = a.getAttribute('href') || '';
+    const au = urlOf(a);
+    if (a.closest(SITE_CONFIG.portfolioCardSelector) && au && au.hostname && au.hostname !== location.hostname) return null;
+    const proto = protocolCta(raw, au);
+    if (!(proto || (isCtaButton(a) && raw && raw !== '#'))) return null;
+    // Protocol CTAs (mailto/tel/whatsapp): the href is PII (an address/number) — NEVER send it.
+    // Use the scheme label as the destination. Other CTAs send the bare destination path.
+    const dest = proto ? proto : (au ? barePath(au.pathname) + (au.hash || '') : raw);
+    return { cta_label: proto || linkText(a) || '(none)', cta_destination: dest, cta_location: ctaLocation(a) };
+  }
+
   // ---- page identity (once) ----
   const PAGE_ID = (document.documentElement.getAttribute('data-wf-page') || '');
   const PT = PAGE_TYPES[PAGE_ID] || 'other';
@@ -250,15 +271,9 @@
     }
 
     // CTA buttons (Webflow .button / mobile-overlay CTA) OR protocol CTAs (mailto/tel/whatsapp).
-    // A CTA button counts regardless of destination, EXCEPT a bare "#" placeholder — e.g. the
-    // /rates "Include web design" toggle (rates.js already tracks that as web_design_toggle).
-    // A real in-page target like "#portfolio" still counts.
-    const proto = protocolCta(raw, au);
-    if (proto || (isCtaButton(a) && raw && raw !== '#')) {
-      // Protocol CTAs (mailto/tel/whatsapp): the href is PII (an address/number) — NEVER send it.
-      // Use the scheme label as the destination. Other CTAs send the bare destination path.
-      const dest = proto ? proto : (au ? barePath(au.pathname) + (au.hash || '') : raw);
-      push('cta_click', { cta_label: proto || linkText(a) || '(none)', cta_destination: dest, cta_location: ctaLocation(a) });
+    const cta = ctaFields(a);
+    if (cta) {
+      push('cta_click', cta);
       return;
     }
 
@@ -276,8 +291,77 @@
   }, true);
 
   /* ======================================================================
-   * Contact form — start / submit / error  (Webflow AJAX form)
+   * cta_view — a CTA at least half on screen for 1 s while the tab is visible, once per link per page view
    * ====================================================================== */
+  (function () {
+    if (typeof window.IntersectionObserver !== 'function') return;
+    const inView = new Set();
+    const timers = new Map();
+    const tabVisible = function () { return document.visibilityState !== 'hidden'; };
+    // An animation can hold a link at opacity 0 while it already counts as "in view".
+    const showing = function (el) {
+      for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+        const s = window.getComputedStyle(n);
+        if (s.visibility === 'hidden' || s.opacity === '0') return false;
+      }
+      return true;
+    };
+    let io = null;
+    const arm = function (el) {
+      if (timers.has(el) || !tabVisible()) return;
+      timers.set(el, window.setTimeout(function () {
+        timers.delete(el);
+        if (!inView.has(el) || !tabVisible()) return;
+        if (!showing(el)) { arm(el); return; }              // still fading in: look again in 1 s
+        io.unobserve(el);
+        inView.delete(el);
+        const cta = ctaFields(el);
+        if (cta) push('cta_view', cta);
+      }, 1000));
+    };
+    const disarm = function (el) { window.clearTimeout(timers.get(el)); timers.delete(el); };
+    io = new window.IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && en.intersectionRatio >= 0.5) { inView.add(en.target); arm(en.target); }
+        else { inView.delete(en.target); disarm(en.target); }
+      });
+    }, { threshold: [0.5] });
+    // A display:none link (the mobile button on a wide screen) never intersects, so only the visible one counts.
+    document.querySelectorAll('a[href]').forEach(function (a) { if (ctaFields(a)) io.observe(a); });
+    document.addEventListener('visibilitychange', function () {
+      if (tabVisible()) inView.forEach(arm);
+      else Array.from(timers.keys()).forEach(disarm);
+    });
+  })();
+
+  /* ======================================================================
+   * contact_copy — an e-mail address or phone number copied: the kind only, never the value
+   * ====================================================================== */
+  (function () {
+    const copied = {};
+    document.addEventListener('copy', function () {
+      const ae = document.activeElement;
+      if (ae && /^(input|textarea)$/i.test(ae.tagName || '')) return;   // the visitor's own typing
+      let t = '';
+      try { t = String(window.getSelection()).trim(); } catch (_) { return; }
+      if (!t || t.length > 80) return;
+      const digits = t.replace(/\D/g, '').length;
+      let kind = '';
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)) kind = 'email';
+      else if (/^\+?[\d\s().-]+$/.test(t) && digits >= 10 && digits <= 15) kind = 'phone';
+      if (kind && !copied[kind]) { copied[kind] = true; push('contact_copy', { contact_type: kind }); }
+    }, true);
+  })();
+
+  /* ======================================================================
+   * Contact form — start / submit / error / abandon  (Webflow AJAX form)
+   * ====================================================================== */
+  function fieldName(el) {
+    if (!el || !el.getAttribute) return '';
+    const type = (el.getAttribute('type') || '').toLowerCase();
+    if (type === 'hidden' || type === 'submit' || type === 'button') return '';
+    return (el.getAttribute('name') || el.getAttribute('data-name') || el.getAttribute('id') || '').slice(0, 60);
+  }
   function isContactForm(form) {
     const id = (form.getAttribute('id') || form.getAttribute('data-name') || form.getAttribute('name') || '');
     return SITE_CONFIG.contactFormMatch.test(id);
@@ -321,12 +405,28 @@
       doneShown = now;
     });
     obsDone.observe(wrap, { attributes: true, attributeFilter: ['style', 'class'], childList: true, subtree: true });
+    // abandon: the page is LEFT (not merely hidden by a tab switch) after the form was started, with no
+    // send under way or succeeded. Once per page view; re-armed when the page comes back from the
+    // back/forward cache.
+    let lastField = '';
+    let abandoned = false;
+    let sending = false;   // from the form's submit until Webflow reveals the failure block
+    form.addEventListener('focusin', function (e) { lastField = fieldName(e.target) || lastField; }, true);
+    form.addEventListener('submit', function () { sending = true; }, true);
+    function maybeAbandon() {
+      if (!startFired || sending || submitFired || abandoned) return;
+      abandoned = true;
+      push('contact_form_abandon', { last_field: lastField });
+    }
+    window.addEventListener('pagehide', maybeAbandon);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) abandoned = false; });
     // error: Webflow reveals .w-form-fail on validation/submit failure (can repeat).
     const fail = wrap.querySelector('.w-form-fail');
     if (fail) {
       let errShown = visible(fail);
       const obsFail = new MutationObserver(function () {
         const now = visible(fail);
+        if (now) sending = false;
         if (now && !errShown) push('contact_form_error', {});
         errShown = now;
       });
@@ -402,21 +502,38 @@
     function sigOf(d) { return OPTIN.map(function (k) { return k + (d[k] ? '1' : '0'); }).join(''); }
     function lastSig() { try { return window.localStorage.getItem(SIG_KEY); } catch (_) { return null; } }
     function saveSig(s) { sigMem = s; try { window.localStorage.setItem(SIG_KEY, s); } catch (_) {} }
+    // What the page started with (the head restores a stored choice before Tag Manager loads).
+    function storedAnalytics() {
+      try {
+        const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + SITE_CONFIG.consentCookie + '=([^;]+)'));
+        const c = m && JSON.parse(decodeURIComponent(m[1]));
+        return !!(c && c.categories && c.categories.indexOf('analytics') !== -1);
+      } catch (_) { return false; }
+    }
+    let pageAnalytics = storedAnalytics() ? 'granted' : 'denied';
     window.addEventListener(evName, function (e) {
       const d = (e && e.detail) || {};
       const sig = sigOf(d);
-      if (sig === lastSig() || sig === sigMem) return;   // unchanged (page-load re-assert / double-fire) — skip
+      const was = pageAnalytics;
+      pageAnalytics = d.analytics ? 'granted' : 'denied';
+      // unchanged (page-load re-assert / double-fire) — skip
+      if (pageAnalytics === was && (sig === lastSig() || sig === sigMem)) return;
       saveSig(sig);
       const granted = OPTIN.filter(function (k) { return d[k]; }).length;
       const action = granted === 0 ? 'reject_all' : granted === OPTIN.length ? 'accept_all' : 'custom';
-      push('cookie_consent', {
+      const params = {
         consent_action: action,
-        consent_analytics: d.analytics ? 'granted' : 'denied',
+        consent_analytics: pageAnalytics,
+        // GTM only: 'denied' -> 'granted' on this page re-fires the Google tag.
+        consent_analytics_was: was,
         // marketing/functional are forward-compatible placeholders: the banner is analytics-only
         // today, so these stay 'denied' until/unless those categories are added to the banner.
         consent_marketing: d.marketing ? 'granted' : 'denied',
         consent_functional: d.functional ? 'granted' : 'denied'
-      });
+      };
+      // One tick later: the banner sends its own gtag consent update right after this event, and GTM
+      // must see the new state when it evaluates the trigger.
+      window.setTimeout(function () { push('cookie_consent', params); }, 0);
     });
   })();
 
