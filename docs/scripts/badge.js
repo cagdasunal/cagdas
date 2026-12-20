@@ -302,6 +302,12 @@
       host.setAttribute('rel', 'noopener noreferrer');
     }
 
+    // Readable name: the label is SVG outlines (aria-hidden), so the host has no
+    // text a machine or screen reader can read. A non-anchor host needs role=img
+    // for the name to count.
+    host.setAttribute('aria-label', 'Certified Webflow Partner');
+    if (host.tagName !== 'A') host.setAttribute('role', 'img');
+
     // Icon FIRST, label SECOND — matches the official badge (W/seal on top,
     // "Certified Partner" below). Desktop column = icon-top; mobile row =
     // icon-left.
