@@ -9,7 +9,7 @@
 - [Schedule a Call with Çağdaş Ünal](https://cagd.as/call): A quick call to talk things through, whatever's on the table. Book a time with Webflow developer Çağdaş Ünal.
 - [Contact | Çağdaş Ünal](https://cagd.as/contact): Contact information of Çağdaş Ünal who is a freelance Webflow Developer.
 - [Webflow Design and Development Process | Çağdaş Ünal](https://cagd.as/process): How I design and build your Webflow site: a signed agreement, a design you click through, weekly reviews, your OK before launch and 30 days of support.
-- [Webflow Developer Rates: $50/hour | Çağdaş Ünal](https://cagd.as/rates): Webflow design and development rates: $50/hour, or fixed-price sites from $2,250, with web design from $3,500. 30-day support after launch.
+- [Webflow Designer and Developer Rates: $50/hour | Çağdaş Ünal](https://cagd.as/rates): Webflow design and development rates: $50/hour, or fixed-price sites from $2,250, with web design from $3,500. 30-day support after launch.
 - [Webflow Design and Development Services | Çağdaş Ünal](https://cagd.as/services): Webflow developer for design and development: new sites and redesigns, builds from your design or a template, WordPress moves, SEO and lead tracking.
 
 ## Optional
