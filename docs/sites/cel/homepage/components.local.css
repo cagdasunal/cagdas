@@ -1,0 +1,38 @@
+.fs7 { color: #f9f0df; text-align: left; }
+.mobile-cta_component { display: none; }
+.navbar_component { z-index: 9999; background-color: #5d60ee; align-items: center; width: 100%; padding: 20px 7%; display: flex; position: sticky; top: 0; }
+.navbar_logo-link { justify-content: flex-start; align-items: center; height: 50px; padding-left: 0; display: flex; position: static; }
+.navbar_menu { grid-column-gap: 1.15rem; grid-row-gap: 1.15rem; border: 1px solid #f9f0df; border-radius: 100rem; justify-content: center; align-items: stretch; height: 3rem; margin-left: auto; margin-right: auto; padding-left: 2rem; padding-right: 2rem; display: flex; position: static; }
+.navbar_menu-button { padding: 0; }
+@media screen and (max-width:991px) {
+  .fs7.mobile-cta_label { color: #f9f0df; text-align: center; letter-spacing: 1px; text-transform: uppercase; width: auto; margin-left: 0; margin-right: 0; font-size: 12px; font-weight: 600; line-height: 1; }
+  .mobile-cta_component { z-index: 1000; white-space: nowrap; justify-content: center; align-items: stretch; width: 100%; max-width: 100%; margin-bottom: 0; margin-left: 0; margin-right: 0; display: flex; position: fixed; bottom: 16px; left: 0; right: 0; }
+  .mobile-cta_contact-link { z-index: auto; border-radius: 0; width: 132px; display: flex; position: relative; }
+  .mobile-cta_apply-link { z-index: auto; border-radius: 0; width: 132px; margin-left: 0; display: flex; position: relative; }
+  .mobile-cta_contact-pill { background-color: #e78b10; border-radius: 1600px 0 0 1600px; justify-content: center; align-items: center; width: 100%; height: 46px; padding: 0 16px; display: flex; box-shadow: 0 5px 16px #37332c33; }
+  .mobile-cta_apply-pill { background-color: #5d60ee; border-left: 1px solid #f9f0df73; border-radius: 0 1600px 1600px 0; justify-content: center; align-items: center; width: 100%; height: 46px; padding: 0 16px; display: flex; position: relative; box-shadow: 0 5px 16px #37332c33; }
+  .navbar_component { height: 4.5rem; padding-right: 5%; }
+  .navbar_menu { background-color: #0000; border-style: none; border-width: 0; border-radius: 0 0 20px 20px; flex-flow: column; justify-content: center; align-items: center; width: 100%; max-width: 400px; height: auto; margin-right: 0; display: inline-flex; position: absolute; right: 0; }
+  .navbar_menu-button { margin-right: -5%; padding: 0; }
+  .menu-icon { flex-direction: column; justify-content: center; align-items: center; width: 48px; height: 48px; margin-right: 0; padding-bottom: 0; padding-right: 0; display: flex; }
+  .menu-icon_line-top { background-color: #f9f0df; width: 24px; height: 2px; padding-bottom: 0; padding-right: 0; }
+  .menu-icon_line-middle { background-color: #f9f0df; justify-content: center; align-items: center; width: 24px; height: 2px; margin-top: 6px; margin-bottom: 6px; padding-bottom: 0; padding-right: 0; display: flex; }
+  .menu-icon_line-middle-inner { width: 4px; height: 0; padding-bottom: 0; padding-right: 0; }
+  .menu-icon_line-bottom { background-color: #f9f0df; width: 24px; height: 2px; padding-bottom: 0; padding-right: 0; }
+}
+@media screen and (max-width:767px) {
+  .fs7.mobile-cta_label { letter-spacing: .9px; font-size: .75rem; }
+  .mobile-cta_component { bottom: 14px; }
+  .mobile-cta_contact-link,.mobile-cta_apply-link { width: 126px; }
+  .mobile-cta_contact-pill,.mobile-cta_apply-pill { height: 44px; }
+  .mobile-cta_component { z-index: 1003; }
+}
+@media screen and (max-width:479px) {
+  .fs7.mobile-cta_label { color: #f9f0df; letter-spacing: .8px; width: auto; margin-right: 0; font-size: .75rem; font-weight: 600; }
+  .mobile-cta_component { z-index: 1000; white-space: nowrap; justify-content: center; width: 100%; max-width: 100%; margin-bottom: 0; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; display: flex; position: fixed; bottom: 12px; left: 0; right: 0; }
+  .mobile-cta_contact-link { z-index: auto; width: 120px; display: flex; }
+  .mobile-cta_apply-link { border-radius: 0; width: 120px; margin-left: 0; }
+  .mobile-cta_contact-pill { outline-color: #5d60ee; outline-offset: 0px; background-color: #e78b10; border-radius: 1600px 0 0 1600px; outline-width: 1.5px; outline-style: none; justify-content: center; align-items: center; width: 100%; height: 44px; padding: 0 16px; display: flex; }
+  .mobile-cta_apply-pill { outline-color: #5d60ee; outline-offset: 0px; background-color: #5d60ee; border-radius: 0 1600px 1600px 0; outline-width: 1.5px; outline-style: none; justify-content: center; align-items: center; width: 100%; height: 44px; padding: 0 16px; display: flex; position: relative; }
+  .navbar_menu { max-width: none; }
+}

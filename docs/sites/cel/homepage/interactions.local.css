@@ -1,0 +1,23 @@
+.nav_dot { animation: nav-dot-blink 1.2s ease-in-out infinite; }
+.nav_menu { animation: nav-menu-in 250ms cubic-bezier(0.16, 1, 0.3, 1); }
+.hero_scroll-wheel { animation: hero-scroll-wheel 2000ms cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+@keyframes nav-dot-blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes nav-menu-in { 0% { opacity: 0; transform: translateY(-8px); } 100% { opacity: 1; transform: translateY(0px); } }
+@keyframes hero-scroll-wheel { 0% { transform: translateY(0px); opacity: 0; } 15% { transform: translateY(0px); opacity: 1; } 70% { transform: translateY(11px); opacity: 0; } 100% { transform: translateY(11px); opacity: 0; } }
+@keyframes nav-page-in { 0% { opacity: 0; transform: translateX(28px); } 100% { opacity: 1; transform: translateX(0px); } }
+@media screen and (max-width: 991px) {
+  .nav_menu { animation-name: nav-page-in; }
+}
+.menu-icon_line-top, .menu-icon_line-middle, .menu-icon_line-bottom { transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease; }
+.menu-icon_line-top.is-open { transform: translateY(8px) rotate(45deg); }
+.menu-icon_line-middle.is-open { opacity: 0; }
+.menu-icon_line-bottom.is-open { transform: translateY(-8px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .team_card { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav_dot, .nav_menu, .hero_scroll-wheel { animation: none; }
+  .menu-icon_line-top, .menu-icon_line-middle, .menu-icon_line-bottom, .nav_shell, .navbar_menu-button, .nav_dropdown-toggle, .mobile-cta_contact-pill, .mobile-cta_apply-pill { transition: none; }
+  .nav_dropdown-toggle:active { transform: none; }
+  .mobile-cta_contact-pill:active, .mobile-cta_apply-pill:active { transform: none; }
+}
